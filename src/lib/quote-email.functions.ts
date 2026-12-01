@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { sendEmail } from "./email.server";
 import { QuoteRequestEmailTemplate, type QuoteEmailData, type GarmentItem } from "./template";
 
-const BUSINESS_EMAIL = "salesweaverbirdkenya@gmail.com";
+const BUSINESS_EMAIL = "mugendi@weaverbirdkenya.com";
 
 export const sendQuoteRequest = createServerFn({
   method: "POST",
@@ -45,7 +45,7 @@ export const sendQuoteRequest = createServerFn({
 
       const result = await sendEmail({
         to: BUSINESS_EMAIL,
-        cc: ["sales@weaverbirdkenya.com", "info@weaverbirdkenya.com"],
+        cc: ["sales@weaverbirdkenya.com"],
         replyTo: {
           name: data.contact,
           address: data.email,
