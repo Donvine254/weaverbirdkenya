@@ -50,7 +50,7 @@ export function Hero() {
           <ul className="mt-6 grid max-w-xl grid-cols-2 gap-x-8 gap-y-3 text-xs text-white/85 sm:text-sm 2xl:max-w-2xl 2xl:text-base">
             {[
               { i: Landmark, t: "Established in 1996" },
-              { i: Store, t: "13 Retail Locations" },
+              { i: Store, t: "14 Retail Locations" },
               { i: Truck, t: "Nationwide Delivery" },
               { i: CircleStar, t: "Unbeatable Quality" },
             ].map(({ i: Icon, t }) => (

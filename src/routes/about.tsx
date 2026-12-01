@@ -27,7 +27,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Weaverbird Garments Manufacturers Ltd was founded in 1996. Two directors, 13 shops, a Thika factory, 400+ employees and 50+ product categories. Made in Kenya with 98% quality standards.",
+          "Weaverbird Garments Manufacturers Ltd was founded in 1996. Two directors, 14 shops, a Thika factory, 400+ employees and 50+ product categories. Made in Kenya with 98% quality standards.",
       },
       {
         name: "keywords",
@@ -123,7 +123,7 @@ function StorySection() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {[
             { i: Factory, t: "Factory & HQ in Thika" },
-            { i: Store, t: "13 shops across Kenya" },
+            { i: Store, t: "14 shops across Kenya" },
             { i: Medal, t: "30 years of excellence" },
             { i: Leaf, t: "Proudly made in Africa" },
           ].map(({ i: Icon, t }) => (
@@ -147,7 +147,7 @@ function StatsSection() {
   const stats = [
     { i: Calendar, n: "1996", t: "Year Founded" },
     { i: Users, n: "400+", t: "Employees" },
-    { i: Store, n: "13", t: "Retail Shops" },
+    { i: Store, n: "14", t: "Retail Shops" },
     { i: Shirt, n: "500+", t: "Product Categories" },
     { i: ShieldCheck, n: "98%", t: "Quality Standards" },
     { i: CheckCircle2, n: "30+", t: "Years of Experience" },

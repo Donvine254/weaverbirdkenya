@@ -167,7 +167,7 @@ export const branches: Branch[] = [
     coords: [-0.2833, 36.0667],
   },
   {
-    name: "Nanyuki Shop [NEW ⭐]",
+    name: "Nanyuki Shop [NEW]",
     type: "branch",
     phone: "0745444222",
     hours: {
