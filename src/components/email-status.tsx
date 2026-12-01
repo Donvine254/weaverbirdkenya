@@ -100,8 +100,8 @@ export default function EmailStatusDialog({ status, message, reference, onClose 
                 onClick={handleClose}
                 className={
                   status === "success"
-                    ? "bg-green-600 hover:bg-green-700"
-                    : "bg-red-600 hover:bg-red-700"
+                    ? "bg-green-600 hover:bg-green-700 px-4 py-2 mt-4 rounded-md text-white font-semibold"
+                    : "bg-red-600 hover:bg-red-700 px-4 py-2 mt-4 rounded-md text-white font-semibold"
                 }
               >
                 {status === "success" ? "Continue" : "Close"}
