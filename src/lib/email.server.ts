@@ -19,6 +19,15 @@ const transporter = nodemailer.createTransport({
   host: "mail.weaverbirdkenya.com",
   port: 465,
   secure: true, // true for port 465
+    // Connection pooling
+  pool: true,
+  maxConnections: 2,
+  maxMessages: 50,
+
+  // Connection timeouts
+  connectionTimeout: 15000,
+  greetingTimeout: 15000,
+  socketTimeout: 30000,
   auth: {
     user: "mugendi@weaverbirdkenya.com",
     pass:  "Donvine@2026!",
