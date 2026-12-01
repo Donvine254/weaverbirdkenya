@@ -182,6 +182,21 @@ export const branches: Branch[] = [
     coords: [0.01465507206258696, 37.07647772379612],
   },
   {
+    name: "Naivasha Shop [NEW ⭐]",
+    type: "branch",
+    phone: "0712099299",
+    hours: {
+      monday_friday: "8:30AM - 6:00PM",
+      saturday: "8:30AM - 6:00PM",
+      sunday: "Closed",
+    },
+    address: "Rubis Bld, Mai Mahiu Road, Opp. Family Bank, Naivasha",
+    map: "https://maps.app.goo.gl/j8AVQH2d32AsXgWQ9",
+    coords: [-0.7373256508295256, 36.457128146372256],
+    mapEmbed:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.487621438558!2d36.457433918215116!3d-0.737701128975815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18292384c1c0d0c7%3A0x489761832bb2fca7!2sRubis%20Naivasha%20Highway%20Service%20Station!5e0!3m2!1sen!2ske!4v1796108419517!5m2!1sen!2ske",
+  },
+  {
     name: "Meru Shop",
     type: "branch",
     phone: "0727399399",
