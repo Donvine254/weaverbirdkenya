@@ -1,6 +1,6 @@
 /* Blog posts. To add an article, append an object to BLOG_POSTS — the listing,
    article page, category filters and sitemap pick it up automatically. */
-
+import { NaivashaImages } from "./gallery";
 export const BLOG_CATEGORIES = [
   "School Uniforms",
   "Corporate Wear",
@@ -34,6 +34,8 @@ export type BlogPost = {
   /** Set when the article lives on its own dedicated route instead of /blog/$slug */
   externalPath?: string;
   sections: BlogSection[];
+  gallery?: Array<string>;
+  galleryTitle?: string;
   links: BlogLink[];
 };
 
@@ -64,7 +66,6 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 8,
     image: IMG.school,
     imageAlt: "Students wearing Weaverbird school uniforms",
-    featured: true,
     sections: [
       {
         heading: "Why choosing the right uniform supplier matters",
@@ -2691,6 +2692,79 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: "Uniform care guide",
     sections: [],
     links: [],
+  },
+  {
+    slug: "weaverbird-opens-new-shop-in-naivasha",
+    title: "Weaverbird Garments Opens a New Shop in Naivasha",
+    excerpt:
+      "Weaverbird Garments continues to expand its reach with the opening of a new shop in Naivasha. The new location brings our range of school uniforms, corporate wear and other garments closer to customers, making it easier to access quality uniforms and garment solutions.",
+    category: "Company News",
+    featured: true,
+    date: "2026-12-02",
+    readMinutes: 4,
+    gallery: NaivashaImages,
+    galleryTitle: "A Look Inside Our Naivasha Opening",
+    image:
+      "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213125/weaverbird/gallery/rvmcniee7xrwikcp8og6.jpg",
+    imageAlt: "Weaverbird Garments new shop in Naivasha",
+    sections: [
+      {
+        heading: "We are expanding our presence in Naivasha",
+        paragraphs: [
+          "Weaverbird Garments is pleased to announce the opening of a new shop in Naivasha, marking another step in our continued growth and expansion.",
+          "As a garment manufacturer serving schools, businesses, institutions and individual customers, we understand the importance of making our products accessible. Expanding our physical presence allows us to reach more customers and bring our uniform solutions closer to the communities we serve.",
+          "The new Naivasha shop is part of our commitment to growing our retail presence while continuing to serve customers with the quality and reliability associated with Weaverbird Garments.",
+        ],
+      },
+      {
+        heading: "Bringing uniforms closer to our customers",
+        paragraphs: [
+          "Finding the right uniform should be a straightforward experience. Customers need convenient access to garments, an opportunity to assess their options and assistance when selecting the right products.",
+          "With our new location in Naivasha, customers in the area and surrounding communities have another place to access Weaverbird products without necessarily having to travel to our other locations.",
+          "Whether you are looking for school uniforms, corporate wear or other garment requirements, our expanding retail network is intended to make it easier to connect with Weaverbird Garments.",
+        ],
+      },
+      {
+        heading: "Our commitment to quality and accessibility",
+        paragraphs: [
+          "At Weaverbird Garments, we believe that quality extends beyond manufacturing. It also includes how customers access our products and the experience they receive when dealing with our team.",
+          "Our manufacturing capabilities cover a wide range of garments, including school uniforms, corporate wear, workwear, medical wear, sportswear and other customised clothing.",
+          "By expanding our retail presence, we are continuing to strengthen the connection between our manufacturing operations and the customers who depend on our products.",
+        ],
+      },
+      {
+        heading: "A growing network, a continued commitment",
+        paragraphs: [
+          "The opening of our Naivasha shop represents another milestone in the Weaverbird Garments journey. As we continue to grow, our focus remains on serving more customers, improving accessibility and maintaining the standards that define our products.",
+          "We appreciate the continued support of our customers, partners and the communities that have been part of our growth.",
+          "We look forward to welcoming customers to our new Naivasha location and serving the area's growing demand for quality garments and uniform solutions.",
+        ],
+      },
+      {
+        heading: "Visit Weaverbird Garments",
+        paragraphs: [
+          "If you are in Naivasha or the surrounding areas, we invite you to explore our products and discover how Weaverbird Garments can support your uniform and garment requirements.",
+          " We are located at Rubis Building, Mai Mahiu Road, Opposite Family Bank, Naivasha. Our team can be reached via phone at +254 712 099 299 or by email at info@weaverbirdkenya.com.",
+          "For schools, businesses and institutions requiring larger quantities or customised uniforms, our team is also available to discuss manufacturing, branding and bulk-order requirements.",
+          "Weaverbird Garments — bringing quality garments closer to you.",
+        ],
+      },
+    ],
+    links: [
+      {
+        label: "Explore School Uniforms",
+        href: "/products/school-uniforms",
+      },
+      {
+        label: "Explore Corporate Wear",
+        href: "/products/corporate-wear",
+      },
+      {
+        label: "Find a Weaverbird Shop",
+        href: "/branches",
+      },
+      QUOTE,
+    ],
   },
 ];
 

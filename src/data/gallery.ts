@@ -1,0 +1,16 @@
+export const NaivashaImages = [
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213139/weaverbird/gallery/dhqfer7dybtzgrd0dcbg.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213135/weaverbird/gallery/ycdx3ukba1zt4b7qh5dp.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213134/weaverbird/gallery/cv94qotbcmwornedpdsp.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213132/weaverbird/gallery/y8gy7z72di5dol7tnprn.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213125/weaverbird/gallery/cbtekrac8lciuo3cdeza.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213125/weaverbird/gallery/rvmcniee7xrwikcp8og6.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213122/weaverbird/gallery/izpqzc0vnssrjnd6axub.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213117/weaverbird/gallery/gnzo0zr8zup6dfxx0nrp.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213111/weaverbird/gallery/z07sbuv0jbdb44os5ays.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213107/weaverbird/gallery/lozshkctj2ybdpnvrk42.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213105/weaverbird/gallery/utdpeosgyqybvvutjf5h.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213105/weaverbird/gallery/re3fk8zwmln7ylkjntvi.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213095/weaverbird/gallery/guqbisepg5nl4bolqrej.jpg",
+  "https://res.cloudinary.com/dipkbpinx/image/upload/v1796213089/weaverbird/gallery/zxrlry12vuoxmhfm2e6y.jpg",
+];

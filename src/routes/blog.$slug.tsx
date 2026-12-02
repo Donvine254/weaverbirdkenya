@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageCta } from "@/components/page-cta";
 import { BlogCard, BlogMeta, CategoryTag } from "@/components/blog-card";
+import ImageGallery from "@/components/image-gallery";
 import { ARTICLE_POSTS, BLOG_POSTS, type BlogPost } from "@/data/blog";
 
 const SITE = "https://weaverbirdkenya.com";
@@ -245,6 +246,10 @@ function ArticlePage() {
                   )}
                 </section>
               ))}
+
+              {post.gallery && post.gallery.length > 0 && (
+                <ImageGallery images={post.gallery} title={post.galleryTitle || "Gallery"} />
+              )}
 
               {/* =================================================
                 RELATED / USEFUL LINKS
