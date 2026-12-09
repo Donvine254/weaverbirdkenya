@@ -1,6 +1,6 @@
 {
-  "name": "tanstack_start_ts",
-  "homepage": "https://blog.weaverbirdkenya.com/",
+  "name": "weaverbird",
+  "homepage": "https://weaverbirdkenya.com",
   "private": true,
   "sideEffects": false,
   "type": "module",
