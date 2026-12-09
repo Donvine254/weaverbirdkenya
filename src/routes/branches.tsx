@@ -370,7 +370,7 @@ function FindStoreCta() {
       </p>
 
       <a
-        href="tel:+2022051487"
+        href="tel:02022051487"
         aria-label="Call Weaverbird customer support at 020-2051487"
         className="group mt-6 inline-flex items-center gap-2 rounded-md bg-maroon px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-95"
         style={{ boxShadow: "var(--shadow-red)" }}

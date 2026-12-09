@@ -1,7 +1,6 @@
 import { ChevronDown, ChevronRight, Menu } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import weaverLogo from "@/assets/logo.jpg";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 /* ----------------- Product categories ----------------- */
@@ -32,19 +31,20 @@ const serviceCategories = [
 ];
 
 /* ----------------- Brand Logo ----------------- */
+
+/* ----------------- Brand Logo ----------------- */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       <img
-        src={weaverLogo}
+        src="/logo.svg"
         alt="Weaverbird Garments Manufacturers Ltd"
-        className="h-12 w-auto object-contain sm:h-16"
+        className="h-14 w-auto object-contain sm:h-18"
       />
+
       <div className="hidden flex-col leading-tight sm:flex">
         <span className="text-lg font-bold tracking-wide text-white">WEAVER BIRD</span>
-        <span className="text-xs font-cursive font-medium  text-white/70">
-          Garments Manufacturers Ltd
-        </span>
+        <span className="text-xs font-medium text-white/70">Garments Manufacturers Ltd</span>
       </div>
     </div>
   );

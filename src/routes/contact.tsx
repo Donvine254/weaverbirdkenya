@@ -106,9 +106,9 @@ function ContactMethods() {
     {
       icon: Phone,
       title: "Call the office",
-      value: "+020-2051487",
-      detail: "Landline, Mon – Sat, 8am – 5pm EAT",
-      href: "tel:+2022051487",
+      value: "+254 722 264 464",
+      detail: "Mobile, Mon – Sat, 8am – 5pm EAT",
+      href: "tel:+254722264464",
       cta: "Call now",
     },
     {
@@ -296,11 +296,11 @@ function FactorySection() {
               <li className="flex gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-maroon" />
                 <a
-                  href="tel:+2022051487"
-                  aria-label="Call Weaverbird toll-free line 020-2051487"
+                  href="tel:+254722264464"
+                  aria-label="Call Weaverbird toll-free line +254 722 264 464"
                   className="hover:underline"
                 >
-                  020-2051487 (Toll Free)
+                  +254 722 264 464
                 </a>
               </li>
             </ul>
@@ -317,7 +317,7 @@ function FactorySection() {
                 Get Directions
               </a>
               <a
-                href="tel:+2022051487"
+                href="tel:02022051487"
                 title="Book a visit appointment at the Weaverbird factory in Thika"
                 aria-label="Book a visit appointment at the Weaverbird factory in Thika"
                 className="hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-md px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-95"

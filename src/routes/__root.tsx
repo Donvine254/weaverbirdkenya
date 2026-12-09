@@ -9,7 +9,6 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
-// import { CookieConsent } from "@/components/cookie-consent";
 import { NotFound } from "@/components/not-found";
 import { AccessibilityWidget } from "@/components/accessibility-widget";
 import { WhatsAppButton } from "@/components/whatsapp-button";
@@ -134,7 +133,7 @@ gtag('js', new Date());`,
           },
           sameAs: [
             "https://facebook.com/weaverbirdgarmentsltd",
-            "https://www.tiktok.com/@weaver.bird.garme5",
+            "https://www.tiktok.com/@weaverbirdkenya",
           ],
         }),
       },
