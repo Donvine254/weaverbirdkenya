@@ -37,9 +37,9 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       <img
-        src="/logo.svg"
+        src="/logo-white.svg"
         alt="Weaverbird Garments Manufacturers Ltd"
-        className="h-14 w-auto object-contain sm:h-18"
+        className="h-12 w-auto object-contain sm:h-16"
       />
 
       <div className="hidden flex-col leading-tight sm:flex">
