@@ -31,7 +31,7 @@ function DownloadsPage() {
           subtitle="Access Weaverbird product information, sizing resources, company documents, policies, and garment care guides."
         />
         <section className="mx-auto max-w-7xl px-6 py-16">
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-12">
             {RESOURCES.map((r) => (
               <ResourceCard key={r.id} r={r} />
             ))}
@@ -53,7 +53,7 @@ function ResourceCard({ r }: { r: Resource }) {
   const available = !!(r.file || r.href);
 
   const btn =
-    "inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]";
+    "inline-flex items-center justify-center sm:justify-start gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]";
 
   return (
     <li
@@ -95,28 +95,40 @@ function ResourceCard({ r }: { r: Resource }) {
         {/* Certificate details */}
         {r.details && r.details.length > 0 && (
           <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4">
-            {r.details.map((detail) => (
-              <div key={detail.label} className="min-w-0">
-                <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                  {detail.label}
-                </p>
-                <p className="mt-1 wrap-break-word text-sm font-semibold text-foreground">
-                  {detail.value}
-                </p>
-              </div>
-            ))}
+            {r.details.map((detail) => {
+              const fullWidth = [
+                "COMPANY NAME",
+                "REGISTERED ADDRESS",
+                "TAXPAYER NAME",
+                "ADDRESS",
+              ].includes(detail.label.toUpperCase());
+
+              return (
+                <div
+                  key={detail.label}
+                  className={`min-w-0 ${fullWidth ? "col-span-2" : "col-span-1"}`}
+                >
+                  <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                    {detail.label}
+                  </p>
+                  <p className="mt-1 break-words text-sm font-semibold text-foreground">
+                    {detail.value}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         )}
 
         {/* Actions */}
         <div className="mt-auto pt-6">
           {r.file ? (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
               <a
                 href={r.file}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${btn} w-fit bg-maroon text-white hover:bg-maroon-dark`}
+                className={`${btn} w-full sm:w-fit bg-maroon text-white hover:bg-maroon-dark`}
               >
                 <Eye className="h-4 w-4" />
                 View {r.fileType === "ZIP" ? "Assets" : "Document"}
@@ -125,7 +137,7 @@ function ResourceCard({ r }: { r: Resource }) {
               <a
                 href={r.file}
                 download={r.downloadName}
-                className={`${btn} w-fit border border-border bg-card text-foreground hover:bg-secondary`}
+                className={`${btn} w-full sm:w-fit border border-border bg-card text-foreground hover:bg-secondary`}
               >
                 <ArrowDownToLine className="h-4 w-4" />
                 Download {r.fileType === "ZIP" ? "ZIP" : "PDF"}
@@ -157,7 +169,10 @@ function ResourceCard({ r }: { r: Resource }) {
           {/* RELATED LINKS */}
           <div className="mt-4">
             {r.related && (
-              <a href={r.related.href} className="text-start text-maroon text-sm cursor-pointer">
+              <a
+                href={r.related.href}
+                className="text-start font-bold text-maroon text-sm cursor-pointer"
+              >
                 {r.related.label} →
               </a>
             )}

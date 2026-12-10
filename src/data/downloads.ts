@@ -5,11 +5,12 @@ import {
   ShieldCheck,
   Palette,
   ReceiptText,
-  BookOpen,
   Ruler,
-  Leaf,
+  Landmark,
   RefreshCw,
   Store,
+  Shirt,
+  Award,
 } from "lucide-react";
 
 export type Resource = {
@@ -92,6 +93,27 @@ export const RESOURCES: Resource[] = [
     ],
   },
   {
+    id: "registration-certificate",
+    eyebrow: "BUSINESS REGISTRATION",
+    title: "Certificate of Incorporation",
+    description:
+      "Official company registration document confirming the legal registration and identity of Weaverbird Garments Manufacturers.",
+    button: "Download Certificate",
+    icon: Landmark,
+    file: "/resources/registration-certificate.pdf",
+    downloadName: "Weaverbird-Registration-Certificate.pdf",
+    fileType: "PDF",
+    details: [
+      { label: "COMPANY NAME", value: "Weaver Bird Garment Manufacturers Limited" },
+      { label: "COMPANY NUMBER", value: "CPR/2009/1387" },
+      { label: "INCORPORATION DATE", value: "12 November 2009" },
+      {
+        label: "REGISTERED ADDRESS",
+        value: "Off Thika-Garissa Highway, Along Kianjau - Athena Road",
+      },
+    ],
+  },
+  {
     id: "brand-assets",
     eyebrow: "BRAND RESOURCES",
     title: "Weaverbird Brand Assets",
@@ -106,7 +128,6 @@ export const RESOURCES: Resource[] = [
     details: [
       { label: "Brand Name", value: "Weaver Bird Garment" },
       { label: "Updated At", value: "01/08/2026" },
-      { label: "Asset Types", value: "Logos, Brand Marks & Visual Identity" },
     ],
   },
   {
@@ -116,7 +137,7 @@ export const RESOURCES: Resource[] = [
     description:
       "Explore our complete range of school uniforms, corporate wear, workwear, medical wear, hospitality uniforms, sportswear, promotional merchandise and more.",
     button: "Download Catalogue",
-    icon: BookOpen,
+    icon: Shirt,
     file: "/resources/catalogue.pdf",
     downloadName: "Weaverbird-Product-Catalogue.pdf",
     fileType: "PDF",
@@ -138,7 +159,9 @@ export const RESOURCES: Resource[] = [
     file: "/resources/weaver-bird-company-profile.pdf",
     downloadName: "Weaverbird-Company-Profile.pdf",
     fileType: "PDF",
+    button: "Download Company Profile",
     details: [
+      { label: "COMPANY NAME", value: "Weaver Bird Garment Manufacturers Limited" },
       {
         label: "INCORPORATION DATE",
         value: "12 November 2009",
@@ -158,62 +181,160 @@ export const RESOURCES: Resource[] = [
     },
   },
   {
+    id: "kam-certificate",
+    eyebrow: "INDUSTRY MEMBERSHIP",
+    title: "KAM Membership Certificate",
+    description:
+      "Official membership recognition by the Kenya Association of Manufacturers (KAM), demonstrating Weaverbird's membership in Kenya's manufacturing industry.",
+    button: "Download Certificate",
+    icon: Award,
+    file: "/resources/kam-certificate.pdf",
+    downloadName: "Weaverbird-KAM-Membership-Certificate.pdf",
+    fileType: "PDF",
+    status:" Current",
+    details: [
+      { label: "ORGANIZATION", value: "Kenya Association of Manufacturers" },
+      { label: "MEMBERSHIP NUMBER", value: "KAM-13-15-17" },
+      { label: "VALIDITY", value: "January – December 2026" },
+      { label: "MEMBERSHIP STATUS", value: "2026 Membership" },
+    ],
+    related: {
+      label: "Visit KAM website",
+      href: "https://kam.co.ke/",
+    },
+  },
+  {
     id: "technical-data-sheet",
     eyebrow: "PRODUCT SPECIFICATIONS",
     title: "Technical Data Sheet",
     description:
-      "View product materials, specifications, construction details and key garment features.",
+      "Explore the technical specifications of our garment products, including fabric characteristics, material composition, construction details, finishing standards and product features. Designed to help procurement teams, institutions and buyers assess product suitability and technical requirements.",
     button: "Download Technical Data Sheet",
     icon: FileText,
     file: "/resources/technical_datasheet.pdf",
     downloadName: "Weaverbird-Technical-Datasheet.pdf",
     fileType: "PDF",
-    related: { label: "Our services", href: "/services" },
+    details: [
+      {
+        label: "DOCUMENT TYPE",
+        value: "Technical Reference",
+      },
+      {
+        label: "COVERAGE",
+        value: "Garment Specifications",
+      },
+      {
+        label: "INFORMATION",
+        value: "Materials & Construction",
+      },
+      {
+        label: "FORMAT",
+        value: "PDF Document",
+      },
+    ],
+    related: {
+      label: "Explore our services",
+      href: "/services",
+    },
   },
   {
     id: "size-guide",
     eyebrow: "PRODUCT RESOURCES",
-    title: "Size Guide",
-    description: "Use our sizing guide to select appropriate garment sizes and measurements.",
+    title: "Garment Size Guide",
+    description:
+      "Find the appropriate garment sizes using our sizing and measurement guide. This resource helps customers, institutions and procurement teams understand garment measurements and make informed sizing selections when ordering uniforms and apparel.",
     button: "Download Size Guide",
     icon: Ruler,
     file: "/resources/size-guide.pdf",
-    downloadName: "Garment-Size-Guide.pdf",
+    downloadName: "Weaverbird-Garment-Size-Guide.pdf",
     fileType: "PDF",
-    related: { label: "Ask our team", href: "/contact" },
+    details: [
+      {
+        label: "DOCUMENT TYPE",
+        value: "Sizing Reference",
+      },
+      {
+        label: "COVERAGE",
+        value: "Garment Sizes & Measurements",
+      },
+      {
+        label: "APPLICATION",
+        value: "Uniforms & Apparel",
+      },
+      {
+        label: "FORMAT",
+        value: "PDF Document",
+      },
+    ],
+    related: {
+      label: "Need sizing assistance?",
+      href: "/contact",
+    },
   },
   {
     id: "care-guide",
     eyebrow: "GARMENT CARE",
     title: "Uniform Care Guide",
     description:
-      "Learn how to wash, dry, iron and care for uniforms to maintain their appearance and durability.",
+      "Learn how to properly wash, dry, iron and store your uniforms to maintain their appearance, comfort and durability. Follow practical garment care recommendations to help preserve fabric quality and extend the useful life of your apparel.",
     button: "View Care Guide",
-    icon: FileText,
+    icon: Shirt,
     href: "/blog/uniform-care",
-    related: { label: "Blog & Insights", href: "/blog" },
+    details: [
+      {
+        label: "RESOURCE TYPE",
+        value: "Garment Care Guide",
+      },
+      {
+        label: "COVERAGE",
+        value: "Washing & Drying",
+      },
+      {
+        label: "ADDITIONAL GUIDANCE",
+        value: "Ironing & Storage",
+      },
+      {
+        label: "FORMAT",
+        value: "Online Resource",
+      },
+    ],
+    related: {
+      label: "More articles & insights",
+      href: "/blog",
+    },
   },
   {
     id: "returns-policy",
-    eyebrow: "COMPANY POLICIES",
+    eyebrow: "CUSTOMER INFORMATION",
     title: "Returns & Exchange Policy",
-    description: "Review our guidelines for product returns and exchanges.",
+    description:
+      "Understand Weaverbird's guidelines and procedures for returning or exchanging purchased products. This policy outlines the applicable conditions, requirements and process for handling return and exchange requests, helping customers make informed purchasing decisions.",
     button: "Download Policy",
     icon: RefreshCw,
     file: "/resources/return-and-exchange-policy.pdf",
     downloadName: "Weaverbird-Returns-and-Exchange-Policy.pdf",
     fileType: "PDF",
-    related: { label: "All Policies", href: "/policies" },
-  },
-  {
-    id: "environmental-policy",
-    eyebrow: "COMPANY POLICIES",
-    title: "Environmental Policy",
-    description:
-      "Learn about Weaverbird's approach to responsible manufacturing and environmental practices.",
-    button: "View Policy",
-    icon: Leaf,
-    href: "/policies/environmental-policy",
-    related: { label: "All Policies", href: "/policies" },
+    details: [
+      {
+        label: "DOCUMENT TYPE",
+        value: "Customer Policy",
+      },
+      {
+        label: "COVERAGE",
+        value: "Product Returns & Exchanges",
+      },
+      {
+        label: "APPLICABILITY",
+        value: "Purchased Products",
+      },
+      {
+        label: "FORMAT",
+        value: "PDF Document",
+      },
+    ],
+    related: {
+      label: "View all company policies",
+      href: "/policies",
+    },
   },
 ];
