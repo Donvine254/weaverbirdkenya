@@ -53,7 +53,7 @@ function ResourceCard({ r }: { r: Resource }) {
   const available = !!(r.file || r.href);
 
   const btn =
-    "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]";
+    "inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]";
 
   return (
     <li
@@ -92,7 +92,7 @@ function ResourceCard({ r }: { r: Resource }) {
                 <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                   {detail.label}
                 </p>
-                <p className="mt-1 break-words text-sm font-semibold text-foreground">
+                <p className="mt-1 wrap-break-word text-sm font-semibold text-foreground">
                   {detail.value}
                 </p>
               </div>
@@ -118,7 +118,7 @@ function ResourceCard({ r }: { r: Resource }) {
                 href={r.file}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${btn} flex-1 bg-maroon text-white hover:bg-maroon-dark`}
+                className={`${btn} w-fit bg-maroon text-white hover:bg-maroon-dark`}
               >
                 <Eye className="h-4 w-4" />
                 View {r.fileType === "ZIP" ? "Assets" : "Document"}
@@ -127,14 +127,14 @@ function ResourceCard({ r }: { r: Resource }) {
               <a
                 href={r.file}
                 download={r.downloadName}
-                className={`${btn} flex-1 border border-border bg-card text-foreground hover:bg-secondary`}
+                className={`${btn} w-fit border border-border bg-card text-foreground hover:bg-secondary`}
               >
                 <ArrowDownToLine className="h-4 w-4" />
-                Download
+                Download {r.fileType === "ZIP" ? "ZIP" : "PDF"}
               </a>
             </div>
           ) : r.href ? (
-            <a href={r.href} className={`${btn} w-full bg-maroon text-white hover:bg-maroon-dark`}>
+            <a href={r.href} className={`${btn} w-fit bg-maroon text-white hover:bg-maroon-dark`}>
               <ExternalLink className="h-4 w-4" />
               {r.button}
             </a>
@@ -142,7 +142,7 @@ function ResourceCard({ r }: { r: Resource }) {
             <button
               type="button"
               disabled
-              className={`${btn} w-full cursor-not-allowed bg-secondary text-muted-foreground`}
+              className={`${btn} w-fit cursor-not-allowed bg-secondary text-muted-foreground`}
             >
               Coming Soon
             </button>
@@ -151,17 +151,14 @@ function ResourceCard({ r }: { r: Resource }) {
           {r.fallback && !available && (
             <a
               href={r.fallback.href}
-              className="mt-3 block text-center text-sm font-semibold text-primary hover:underline"
+              className="mt-3 block text-sm font-semibold text-primary hover:underline"
             >
               {r.fallback.label} →
             </a>
           )}
-
+          {/* RELATED LINKS */}
           {r.related && (
-            <a
-              href={r.related.href}
-              className="mt-3 block text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
+            <a href={r.related.href} className="text-start text-maroon text-sm mt-6 cursor-pointer">
               {r.related.label} →
             </a>
           )}

@@ -41,6 +41,13 @@ export const RESOURCES: Resource[] = [
     downloadName: "Weaverbird-Business-Registration-Certificate.pdf",
     fileType: "PDF",
     related: { label: "About Weaverbird", href: "/about" },
+    details: [
+      { label: "REGISTERED NAME", value: "Weaverbird Garments Manufacturers" },
+      { label: "REGISTRATION NO.", value: "9355291" },
+      { label: "EFFECTIVE DATE", value: "04/02/2026" },
+      { label: "EXPIRY", value: "31/12/2026" },
+      { label: "ISSUED BY", value: "COUNTY GOVERNMENT OF KIAMBU" },
+    ],
   },
   {
     id: "tax-compliance",
@@ -53,7 +60,17 @@ export const RESOURCES: Resource[] = [
     file: "/resources/tax-compliance-certificate.pdf",
     downloadName: "Weaverbird-Tax-Compliance-Certificate.pdf",
     fileType: "PDF",
-    related: { label: "Contact our team", href: "/contact" },
+    related: {
+      label: "Verify on KRA iTax (TCC Checker)",
+      href: "https://ecitizen.kra.go.ke/checkers/Checkers-Certs-And-Licenses",
+    },
+    details: [
+      { label: "REGISTERED NAME", value: "Weaverbird Garments Manufacturers" },
+      { label: "REGISTRATION NO.", value: "KRAMTO1569124726" },
+      { label: "EFFECTIVE DATE", value: "25/07/2026" },
+      { label: "EXPIRY", value: "24/07/2027" },
+      { label: "ISSUED BY", value: "KENYA REVENUE AUTHORITY" },
+    ],
   },
   {
     id: "kra-pin",
