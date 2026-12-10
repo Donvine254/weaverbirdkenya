@@ -9,6 +9,7 @@ import {
   Ruler,
   Leaf,
   RefreshCw,
+  Store,
 } from "lucide-react";
 
 export type Resource = {
@@ -40,7 +41,7 @@ export const RESOURCES: Resource[] = [
     file: "/resources/business-permit.pdf",
     downloadName: "Weaverbird-Business-Registration-Certificate.pdf",
     fileType: "PDF",
-    related: { label: "About Weaverbird", href: "/about" },
+    status: "Current",
     details: [
       { label: "REGISTERED NAME", value: "Weaverbird Garments Manufacturers" },
       { label: "REGISTRATION NO.", value: "9355291" },
@@ -60,16 +61,16 @@ export const RESOURCES: Resource[] = [
     file: "/resources/tax-compliance-certificate.pdf",
     downloadName: "Weaverbird-Tax-Compliance-Certificate.pdf",
     fileType: "PDF",
+    status: "Current",
     related: {
       label: "Verify on KRA iTax (TCC Checker)",
       href: "https://ecitizen.kra.go.ke/checkers/Checkers-Certs-And-Licenses",
     },
     details: [
-      { label: "REGISTERED NAME", value: "Weaverbird Garments Manufacturers" },
+      { label: "KRA PIN", value: "P051316345B" },
       { label: "REGISTRATION NO.", value: "KRAMTO1569124726" },
       { label: "EFFECTIVE DATE", value: "25/07/2026" },
       { label: "EXPIRY", value: "24/07/2027" },
-      { label: "ISSUED BY", value: "KENYA REVENUE AUTHORITY" },
     ],
   },
   {
@@ -83,20 +84,30 @@ export const RESOURCES: Resource[] = [
     file: "/resources/kra-pin-certificate.pdf",
     downloadName: "Weaverbird-KRA-PIN-Certificate.pdf",
     fileType: "PDF",
-    related: { label: "Contact our team", href: "/contact" },
+    related: { label: "Verif KRA PIN", href: "https://itax.kra.go.ke/KRA-Portal/pinChecker.htm" },
+    details: [
+      { label: "Taxpayer Name", value: "Weaver Bird Garment Manufacturers Limited" },
+      { label: "KRA PIN", value: "P051316345B" },
+      { label: "REGISTRATION Date", value: "13/11/2009" },
+    ],
   },
   {
     id: "brand-assets",
     eyebrow: "BRAND RESOURCES",
     title: "Weaverbird Brand Assets",
     description:
-      "Access official Weaverbird logos and brand materials for marketing, partnerships, publications and corporate communications.",
+      "Access official Weaverbird logos and brand materials for marketing, partnerships, publications and corporate communications. All assets are provided to ensure consistent representation of the Weaverbird brand across digital platforms, print materials, corporate documents and promotional communications.",
     button: "Download Brand Assets",
     icon: Palette,
     file: "/resources/weaverbird-brand-assets.zip",
     downloadName: "Weaverbird-Brand-Assets.zip",
     fileType: "ZIP",
-    related: { label: "About Weaverbird", href: "/about" },
+    related: { label: "Copyright Policy", href: "/resources/trademark-and-copyright-policy.pdf" },
+    details: [
+      { label: "Brand Name", value: "Weaver Bird Garment" },
+      { label: "Updated At", value: "01/08/2026" },
+      { label: "Asset Types", value: "Logos, Brand Marks & Visual Identity" },
+    ],
   },
   {
     id: "catalogue",
@@ -110,19 +121,41 @@ export const RESOURCES: Resource[] = [
     downloadName: "Weaverbird-Product-Catalogue.pdf",
     fileType: "PDF",
     related: { label: "Browse products", href: "/products" },
+    details: [
+      { label: "BRAND", value: "Weaverbird Garments" },
+      { label: "PRODUCT CATEGORIES", value: "7 Categories" },
+      { label: "DOCUMENT TYPE", value: "Product Catalogue" },
+      { label: "FILE FORMAT", value: "PDF Document" },
+    ],
   },
   {
     id: "company-profile",
-    eyebrow: "COMPANY INFORMATION",
+    eyebrow: "CORPORATE INFORMATION",
     title: "Company Profile",
     description:
       "Learn more about Weaverbird Garments Manufacturers, our history, manufacturing capabilities, product range, branch network and institutional experience.",
-    button: "Download Company Profile",
-    icon: FileText,
+    icon: Store,
     file: "/resources/weaver-bird-company-profile.pdf",
     downloadName: "Weaverbird-Company-Profile.pdf",
     fileType: "PDF",
-    related: { label: "About Weaverbird", href: "/about" },
+    details: [
+      {
+        label: "INCORPORATION DATE",
+        value: "12 November 2009",
+      },
+      {
+        label: "COMPANY NUMBER",
+        value: "CPR/2009/1387",
+      },
+      {
+        label: "REGISTERED ADDRESS",
+        value: "Off Thika-Garissa Highway, Along Kianjau - Athena Road",
+      },
+    ],
+    related: {
+      label: "Learn more about us",
+      href: "/about",
+    },
   },
   {
     id: "technical-data-sheet",

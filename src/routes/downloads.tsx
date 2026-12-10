@@ -83,7 +83,15 @@ function ResourceCard({ r }: { r: Resource }) {
       {/* Card content */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-sm leading-relaxed text-muted-foreground">{r.description}</p>
-
+        {/* Status */}
+        {r.status && (
+          <div className="mt-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-green-600/20 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-600" />
+              {r.status}
+            </span>
+          </div>
+        )}
         {/* Certificate details */}
         {r.details && r.details.length > 0 && (
           <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4">
@@ -97,16 +105,6 @@ function ResourceCard({ r }: { r: Resource }) {
                 </p>
               </div>
             ))}
-          </div>
-        )}
-
-        {/* Status */}
-        {r.status && (
-          <div className="mt-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-green-600/20 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-600" />
-              {r.status}
-            </span>
           </div>
         )}
 
@@ -157,11 +155,13 @@ function ResourceCard({ r }: { r: Resource }) {
             </a>
           )}
           {/* RELATED LINKS */}
-          {r.related && (
-            <a href={r.related.href} className="text-start text-maroon text-sm mt-6 cursor-pointer">
-              {r.related.label} →
-            </a>
-          )}
+          <div className="mt-4">
+            {r.related && (
+              <a href={r.related.href} className="text-start text-maroon text-sm cursor-pointer">
+                {r.related.label} →
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </li>
