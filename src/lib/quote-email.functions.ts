@@ -45,7 +45,7 @@ export const sendQuoteRequest = createServerFn({
 
       const result = await sendEmail({
         to: BUSINESS_EMAIL,
-        // cc: ["sales@weaverbirdkenya.com"],
+        cc: ["sales@weaverbirdkenya.com"],
         replyTo: {
           name: data.contact,
           address: data.email,

@@ -15,13 +15,13 @@ type EmailMessage = {
         address: string;
       };
 };
-
-console.log("USER:", process.env.SMTP_USER);
-console.log("PASSWORD EXISTS:", !!process.env.SMTP_PASSWORD);
-
+const User = process.env.SMTP_USER;
+const Pass = process.env.SMTP_PASSWORD;
+const Port = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 465;
+const Host = process.env.SMTP_HOST || "mail.weaverbirdkenya.com";
 const transporter = nodemailer.createTransport({
-  host: "mail.weaverbirdkenya.com",
-  port: 465,
+  host: Host,
+  port: Port,
   secure: true, // true for port 465
   // Connection pooling
   pool: true,
@@ -33,14 +33,14 @@ const transporter = nodemailer.createTransport({
   greetingTimeout: 15000,
   socketTimeout: 30000,
   auth: {
-    user: "quotes@weaverbirdkenya.com",
-    pass: process.env.SMTP_PASSWORD,
+    user: User,
+    pass: Pass,
   },
 });
 
 export async function sendEmail(message: EmailMessage) {
   return transporter.sendMail({
     ...message,
-    from: `"Weaverbird Garments" <quotes@weaverbirdkenya.com>`,
+    from: `"Weaverbird Garments" <${User}>`,
   });
 }

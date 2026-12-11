@@ -123,7 +123,7 @@ function ResourceCard({ r }: { r: Resource }) {
         {/* Actions */}
         <div className="mt-auto pt-6">
           {r.file ? (
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 md:gap-4">
               <a
                 href={r.file}
                 target="_blank"

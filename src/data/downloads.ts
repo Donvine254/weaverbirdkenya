@@ -85,7 +85,10 @@ export const RESOURCES: Resource[] = [
     file: "/resources/kra-pin-certificate.pdf",
     downloadName: "Weaverbird-KRA-PIN-Certificate.pdf",
     fileType: "PDF",
-    related: { label: "Verif KRA PIN", href: "https://itax.kra.go.ke/KRA-Portal/pinChecker.htm" },
+    related: {
+      label: "Verify on KRA PIN Checker",
+      href: "https://itax.kra.go.ke/KRA-Portal/pinChecker.htm",
+    },
     details: [
       { label: "Taxpayer Name", value: "Weaver Bird Garment Manufacturers Limited" },
       { label: "KRA PIN", value: "P051316345B" },
@@ -141,7 +144,7 @@ export const RESOURCES: Resource[] = [
     file: "/resources/catalogue.pdf",
     downloadName: "Weaverbird-Product-Catalogue.pdf",
     fileType: "PDF",
-    related: { label: "Browse products", href: "/products" },
+    related: { label: "Browse product Listings", href: "/products" },
     details: [
       { label: "BRAND", value: "Weaverbird Garments" },
       { label: "PRODUCT CATEGORIES", value: "7 Categories" },
@@ -191,7 +194,7 @@ export const RESOURCES: Resource[] = [
     file: "/resources/kam-certificate.pdf",
     downloadName: "Weaverbird-KAM-Membership-Certificate.pdf",
     fileType: "PDF",
-    status:" Current",
+    status: " Current",
     details: [
       { label: "ORGANIZATION", value: "Kenya Association of Manufacturers" },
       { label: "MEMBERSHIP NUMBER", value: "KAM-13-15-17" },

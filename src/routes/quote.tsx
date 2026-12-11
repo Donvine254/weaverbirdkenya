@@ -379,6 +379,8 @@ function QuoteForm() {
                       name="phone"
                       type="tel"
                       required
+                      minLength={10}
+                      maxLength={10}
                       placeholder="07XX XXX XXX"
                       className={inputCls}
                     />
