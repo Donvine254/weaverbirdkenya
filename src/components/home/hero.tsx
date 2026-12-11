@@ -31,7 +31,7 @@ export function Hero() {
             "linear-gradient(90deg, oklch(0.13 0.05 155 / 0.92) 0%, oklch(0.13 0.05 155 / 0.5) 100%)",
         }}
       />
-      <div className="relative grid items-center gap-12 px-6 py-18 sm:py-20 lg:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]  lg:py-28 xl:grid-cols-[minmax(520px,0.85fr)_minmax(0,1.15fr)]  2xl:grid-cols-[minmax(600px,0.8fr)_minmax(0,1.2fr)] 2xl:py-32">
+      <div className="relative grid items-center gap-12 px-6 py-14 sm:py-18 lg:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]  lg:py-24 xl:grid-cols-[minmax(520px,0.85fr)_minmax(0,1.15fr)]  2xl:grid-cols-[minmax(600px,0.8fr)_minmax(0,1.2fr)] 2xl:py-32">
         <div className="text-white">
           <h1
             className="text-3xl font-extrabold leading-tight sm:text-5xl  2xl:text-7xl"
@@ -49,7 +49,7 @@ export function Hero() {
             hospitality apparel. We manufacture quality garments at competitive factory prices and
             supply businesses, schools and institutions across Kenya.
           </p>
-          <ul className="mt-6 grid max-w-xl grid-cols-2 gap-x-8 gap-y-3 text-xs text-white/85 sm:text-sm 2xl:max-w-2xl 2xl:text-base">
+          <ul className="mt-4 grid max-w-xl grid-cols-2 gap-x-8 gap-y-3 text-xs text-white/85 sm:text-sm 2xl:max-w-2xl 2xl:text-base">
             {[
               { i: Landmark, t: "Established in 1996" },
               { i: Store, t: "14 Retail Locations" },

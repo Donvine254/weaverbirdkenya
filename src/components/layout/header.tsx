@@ -125,6 +125,13 @@ export function Header({ current = "Home" }: { current?: string }) {
       className={`sticky top-0 z-50 border-b border-white/10 transition-transform duration-300 ${hidden ? "-translate-y-full" : "translate-y-0"}`}
       style={{ background: "var(--primary-darker)" }}
     >
+      <aside
+        aria-label="Back to school offers"
+        className="h-fit w-full px-4 py-2 text-center text-sm font-medium text-white"
+        style={{ background: "var(--color-maroon)" }}
+      >
+        Back to School Offers — Get your school uniforms and supplies ready for the new school year!
+      </aside>
       <a
         href="#main-content"
         className="sr-only rounded-md bg-white px-4 py-2 text-sm font-semibold text-black focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50"
