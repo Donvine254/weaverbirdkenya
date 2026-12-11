@@ -1,3 +1,4 @@
+import "dotenv/config";
 import nodemailer from "nodemailer";
 
 type EmailMessage = {
@@ -15,6 +16,9 @@ type EmailMessage = {
       };
 };
 
+console.log("USER:", process.env.SMTP_USER);
+console.log("PASSWORD EXISTS:", !!process.env.SMTP_PASSWORD);
+
 const transporter = nodemailer.createTransport({
   host: "mail.weaverbirdkenya.com",
   port: 465,
@@ -29,14 +33,14 @@ const transporter = nodemailer.createTransport({
   greetingTimeout: 15000,
   socketTimeout: 30000,
   auth: {
-    user: "mugendi@weaverbirdkenya.com",
-    pass:  "Donvine@2026!",
+    user: "quotes@weaverbirdkenya.com",
+    pass: process.env.SMTP_PASSWORD,
   },
 });
 
 export async function sendEmail(message: EmailMessage) {
   return transporter.sendMail({
     ...message,
-    from: `"Weaverbird Garments" <mugendi@weaverbirdkenya.com>`,
+    from: `"Weaverbird Garments" <quotes@weaverbirdkenya.com>`,
   });
 }

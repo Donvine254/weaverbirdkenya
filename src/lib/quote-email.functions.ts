@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { sendEmail } from "./email.server";
 import { QuoteRequestEmailTemplate, type QuoteEmailData, type GarmentItem } from "./template";
 
-const BUSINESS_EMAIL = "mugendi@weaverbirdkenya.com";
+const BUSINESS_EMAIL = "quotes@weaverbirdkenya.com";
 
 export const sendQuoteRequest = createServerFn({
   method: "POST",
@@ -45,7 +45,7 @@ export const sendQuoteRequest = createServerFn({
 
       const result = await sendEmail({
         to: BUSINESS_EMAIL,
-        cc: ["sales@weaverbirdkenya.com"],
+        // cc: ["sales@weaverbirdkenya.com"],
         replyTo: {
           name: data.contact,
           address: data.email,
@@ -62,6 +62,6 @@ export const sendQuoteRequest = createServerFn({
       };
     } catch (error) {
       console.error("Quote email failed:", error);
-      throw new Error("We could not submit your quote request. Please try again.");
+      throw new Error("We could not submit your quote request. Please try again.", error.message);
     }
   });
