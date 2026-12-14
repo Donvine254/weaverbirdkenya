@@ -4,20 +4,18 @@ import { locations, type LocationCard } from "@/data/locations";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
-const SITE = "https://weaverbirdkenya.com";
+import { seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/locations")({
-  head: () => ({
-    meta: [
-      { title: "Uniforms Delivered Nationwide — Weaverbird Garments" },
-      {
-        name: "description",
-        content:
-          "Find Weaverbird uniforms in cities across Kenya. We deliver medical scrubs, school uniforms, corporate wear, and workwear nationwide.",
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE}/locations` }],
-  }),
+  head: () =>
+    seoMeta({
+      title: "Uniforms Delivered Nationwide",
+      description:
+        "Find Weaverbird uniforms in Nairobi, Kiambu, Thika, Mombasa, Kisumu and cities across Kenya. We deliver medical scrubs, school uniforms, corporate wear and workwear nationwide.",
+      path: "/locations",
+      keywords:
+        "uniforms Nairobi, uniforms Kiambu, uniforms Thika, uniforms Machakos, uniforms Nakuru, uniforms Nyeri, uniforms Mombasa, uniforms Kisumu, uniforms Eldoret, uniforms Nanyuki, uniforms Naivasha, uniforms Chuka, uniforms Kerugoya, uniforms Kitui, uniforms Malindi, uniforms Kitale, uniforms Embu, uniforms Meru, school uniforms Kenya, medical scrubs Kenya, corporate uniforms Kenya, workwear Kenya, uniform delivery Kenya",
+    }),
   component: LocationsPage,
 });
 

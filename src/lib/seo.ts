@@ -6,9 +6,10 @@ interface SeoMetaOptions {
   description: string;
   path?: string;
   image?: string;
+  keywords?: string;
 }
 
-export function seoMeta({ title, description, path = "", image }: SeoMetaOptions) {
+export function seoMeta({ title, description, path = "", image, keywords }: SeoMetaOptions) {
   const fullTitle = `${title} — ${SITE_NAME}`;
   const url = `${SITE_URL}${path}`;
 
@@ -19,6 +20,7 @@ export function seoMeta({ title, description, path = "", image }: SeoMetaOptions
         name: "description",
         content: description,
       },
+      ...(keywords ? [{ name: "keywords", content: keywords }] : []),
       {
         name: "author",
         content: "Weaverbird",
