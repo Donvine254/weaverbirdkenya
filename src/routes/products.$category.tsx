@@ -313,7 +313,7 @@ function CategoryPage() {
                 <Link
                   to="/products/$category"
                   params={{ category: c.id }}
-                  className="group relative block aspect-[16/10] overflow-hidden rounded-2xl"
+                  className="group relative block aspect-16/10 overflow-hidden rounded-2xl"
                 >
                   <img
                     src={c.banner}
