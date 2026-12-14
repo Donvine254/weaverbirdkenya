@@ -64,7 +64,7 @@ export function Footer() {
     { title: "Privacy Policy", href: "/policies/privacy-policy" },
     { title: "Cookie Policy", href: "/policies/cookies-policy" },
     { title: "Terms of Use", href: "/policies/terms-of-use" },
-    { title: "Environmental Policy", href: "/policies/environmental-policy" },
+    { title: "Locations", href: "/locations" },
   ];
   const socials = [
     {

@@ -22,7 +22,8 @@ export const locations: LocationCard[] = [
     description:
       "Weaverbird is headquartered in Nairobi, Kenya's capital and largest business hub. We supply premium medical scrubs, school uniforms, corporate wear, industrial workwear, hospitality outfits, security gear, and sports kits to hospitals, schools, corporates, and organizations across Nairobi and surrounding counties.",
     tags: ["Medical", "School", "Corporate", "Industrial"],
-    imageUrl: "https://res.cloudinary.com/dipkbpinx/image/upload/v1797249996/weaverbird/locations/nixkabdgfelsxjz9uozm.jpg",
+    imageUrl:
+      "https://res.cloudinary.com/dipkbpinx/image/upload/v1797249996/weaverbird/locations/nixkabdgfelsxjz9uozm.jpg",
     address: "Delfirm Hotel Plaza, River Road, Nairobi",
     mapEmbed: "https://www.google.com/maps?q=River+Road+Nairobi&output=embed",
     coords: { lat: -1.2864, lng: 36.8172 },

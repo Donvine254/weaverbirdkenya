@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
 import { seoMeta } from "@/lib/seo";
 
-export const Route = createFileRoute("/locations")({
+export const Route = createFileRoute("/locations/")({
   head: () =>
     seoMeta({
       title: "Uniforms Delivered Nationwide",
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/locations")({
 function LocationCard({ location }: { location: LocationCard }) {
   return (
     <a
-      href={`#/locations/${location.slug}`}
+      href={`/locations/${location.slug}`}
       className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:shadow-lg"
     >
       <div className="relative h-48 overflow-hidden">
@@ -31,7 +31,7 @@ function LocationCard({ location }: { location: LocationCard }) {
           alt={`${location.name} uniforms delivery area`}
           className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-primary/70 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-primary/60 to-transparent" />
         <div className="absolute bottom-3 left-4">
           <h3 className="text-xl font-black text-white">{location.name}</h3>
           <p className="text-white/80 text-xs">{location.distance}</p>

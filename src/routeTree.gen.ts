@@ -15,7 +15,6 @@ import { Route as BranchesRouteImport } from './routes/branches'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DownloadsRouteImport } from './routes/downloads'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -23,6 +22,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogUniformCareRouteImport } from './routes/blog.uniform-care'
+import { Route as LocationsIndexRouteImport } from './routes/locations.index'
+import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as PoliciesCookiesPolicyRouteImport } from './routes/policies_.cookies-policy'
 import { Route as PoliciesEnvironmentalPolicyRouteImport } from './routes/policies_.environmental-policy'
 import { Route as PoliciesPrivacyPolicyRouteImport } from './routes/policies_.privacy-policy'
@@ -60,11 +61,6 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocationsRoute = LocationsRouteImport.update({
-  id: '/locations',
-  path: '/locations',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PoliciesRoute = PoliciesRouteImport.update({
   id: '/policies',
   path: '/policies',
@@ -98,6 +94,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 const BlogUniformCareRoute = BlogUniformCareRouteImport.update({
   id: '/blog/uniform-care',
   path: '/blog/uniform-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsIndexRoute = LocationsIndexRouteImport.update({
+  id: '/locations/',
+  path: '/locations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsLocationRoute = LocationsLocationRouteImport.update({
+  id: '/locations/$location',
+  path: '/locations/$location',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliciesCookiesPolicyRoute = PoliciesCookiesPolicyRouteImport.update({
@@ -139,19 +145,20 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
-  '/locations': typeof LocationsRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/policies/cookies-policy': typeof PoliciesCookiesPolicyRoute
   '/policies/environmental-policy': typeof PoliciesEnvironmentalPolicyRoute
   '/policies/privacy-policy': typeof PoliciesPrivacyPolicyRoute
   '/policies/terms-of-use': typeof PoliciesTermsOfUseRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/blog/': typeof BlogIndexRoute
+  '/locations/': typeof LocationsIndexRoute
   '/products/': typeof ProductsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -161,19 +168,20 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
-  '/locations': typeof LocationsRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/policies/cookies-policy': typeof PoliciesCookiesPolicyRoute
   '/policies/environmental-policy': typeof PoliciesEnvironmentalPolicyRoute
   '/policies/privacy-policy': typeof PoliciesPrivacyPolicyRoute
   '/policies/terms-of-use': typeof PoliciesTermsOfUseRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/blog': typeof BlogIndexRoute
+  '/locations': typeof LocationsIndexRoute
   '/products': typeof ProductsIndexRoute
 }
 export interface FileRoutesById {
@@ -184,19 +192,20 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
-  '/locations': typeof LocationsRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/policies_/cookies-policy': typeof PoliciesCookiesPolicyRoute
   '/policies_/environmental-policy': typeof PoliciesEnvironmentalPolicyRoute
   '/policies_/privacy-policy': typeof PoliciesPrivacyPolicyRoute
   '/policies_/terms-of-use': typeof PoliciesTermsOfUseRoute
   '/products/$category': typeof ProductsCategoryRoute
   '/blog/': typeof BlogIndexRoute
+  '/locations/': typeof LocationsIndexRoute
   '/products/': typeof ProductsIndexRoute
 }
 export interface FileRouteTypes {
@@ -208,19 +217,20 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
-    | '/locations'
     | '/policies'
     | '/quote'
     | '/services'
     | '/sitemap.xml'
     | '/blog/$slug'
     | '/blog/uniform-care'
+    | '/locations/$location'
     | '/policies/cookies-policy'
     | '/policies/environmental-policy'
     | '/policies/privacy-policy'
     | '/policies/terms-of-use'
     | '/products/$category'
     | '/blog/'
+    | '/locations/'
     | '/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -230,19 +240,20 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
-    | '/locations'
     | '/policies'
     | '/quote'
     | '/services'
     | '/sitemap.xml'
     | '/blog/$slug'
     | '/blog/uniform-care'
+    | '/locations/$location'
     | '/policies/cookies-policy'
     | '/policies/environmental-policy'
     | '/policies/privacy-policy'
     | '/policies/terms-of-use'
     | '/products/$category'
     | '/blog'
+    | '/locations'
     | '/products'
   id:
     | '__root__'
@@ -252,19 +263,20 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
-    | '/locations'
     | '/policies'
     | '/quote'
     | '/services'
     | '/sitemap.xml'
     | '/blog/$slug'
     | '/blog/uniform-care'
+    | '/locations/$location'
     | '/policies_/cookies-policy'
     | '/policies_/environmental-policy'
     | '/policies_/privacy-policy'
     | '/policies_/terms-of-use'
     | '/products/$category'
     | '/blog/'
+    | '/locations/'
     | '/products/'
   fileRoutesById: FileRoutesById
 }
@@ -275,19 +287,20 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DownloadsRoute: typeof DownloadsRoute
   FaqRoute: typeof FaqRoute
-  LocationsRoute: typeof LocationsRoute
   PoliciesRoute: typeof PoliciesRoute
   QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogUniformCareRoute: typeof BlogUniformCareRoute
+  LocationsLocationRoute: typeof LocationsLocationRoute
   PoliciesCookiesPolicyRoute: typeof PoliciesCookiesPolicyRoute
   PoliciesEnvironmentalPolicyRoute: typeof PoliciesEnvironmentalPolicyRoute
   PoliciesPrivacyPolicyRoute: typeof PoliciesPrivacyPolicyRoute
   PoliciesTermsOfUseRoute: typeof PoliciesTermsOfUseRoute
   ProductsCategoryRoute: typeof ProductsCategoryRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  LocationsIndexRoute: typeof LocationsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
@@ -333,13 +346,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/locations': {
-      id: '/locations'
-      path: '/locations'
-      fullPath: '/locations'
-      preLoaderRoute: typeof LocationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/policies': {
@@ -389,6 +395,20 @@ declare module '@tanstack/react-router' {
       path: '/blog/uniform-care'
       fullPath: '/blog/uniform-care'
       preLoaderRoute: typeof BlogUniformCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/': {
+      id: '/locations/'
+      path: '/locations'
+      fullPath: '/locations/'
+      preLoaderRoute: typeof LocationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/$location': {
+      id: '/locations/$location'
+      path: '/locations/$location'
+      fullPath: '/locations/$location'
+      preLoaderRoute: typeof LocationsLocationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/policies_/cookies-policy': {
@@ -443,19 +463,20 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DownloadsRoute: DownloadsRoute,
   FaqRoute: FaqRoute,
-  LocationsRoute: LocationsRoute,
   PoliciesRoute: PoliciesRoute,
   QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogUniformCareRoute: BlogUniformCareRoute,
+  LocationsLocationRoute: LocationsLocationRoute,
   PoliciesCookiesPolicyRoute: PoliciesCookiesPolicyRoute,
   PoliciesEnvironmentalPolicyRoute: PoliciesEnvironmentalPolicyRoute,
   PoliciesPrivacyPolicyRoute: PoliciesPrivacyPolicyRoute,
   PoliciesTermsOfUseRoute: PoliciesTermsOfUseRoute,
   ProductsCategoryRoute: ProductsCategoryRoute,
   BlogIndexRoute: BlogIndexRoute,
+  LocationsIndexRoute: LocationsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
