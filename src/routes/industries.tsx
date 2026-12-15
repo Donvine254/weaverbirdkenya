@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Check, Factory, Phone } from "lucide-react";
+import { ArrowRight, Check, Factory, FileText, Phone, ShoppingBag } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
@@ -105,19 +105,21 @@ function IndustrySection({ industry, index }: { industry: Industry; index: numbe
               </li>
             ))}
           </ul>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={industry.shopPath}
-              className="inline-flex items-center gap-2 rounded-md bg-primary-deep px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary-deep px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary hover:shadow-lg sm:w-auto sm:justify-start"
             >
+              <ShoppingBag className="h-4 w-4" />
               Shop {industry.name.split(" &")[0]} Uniforms
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="/quote"
-              className="inline-flex items-center gap-2 rounded-md bg-maroon px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-deep hover:text-primary-foreground"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-maroon px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-deep hover:text-primary-foreground sm:w-auto sm:justify-start"
             >
-              Bulk Quote
+              <FileText className="h-4 w-4" />
+              Get a Bulk Quote
             </a>
           </div>
         </div>
@@ -137,7 +139,7 @@ function IndustrySection({ industry, index }: { industry: Industry; index: numbe
             </span>
             <div className="absolute bottom-5 left-5 text-primary-foreground drop-shadow-md">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/85">
-                Weaverbird Kenya
+                {industry.name}
               </p>
               <p className="mt-1 text-4xl font-bold">{String(index + 1).padStart(2, "0")}</p>
             </div>
@@ -166,14 +168,14 @@ export function ContactCta() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-maroon/25 blur-[120px]"
+        className="pointer-events-none absolute -left-32 top-1/2 h-105 w-105 -translate-y-1/2 rounded-full bg-maroon/25 blur-[120px]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 h-[320px] w-[420px] rounded-full bg-accent-green/15 blur-[120px]"
+        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-105 rounded-full bg-accent-green/15 blur-[120px]"
       />
       <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-green-soft">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
           Not Sure Where to Start?
         </p>
         <h2 className="mt-4 text-3xl font-bold tracking-tight text-primary-foreground sm:text-5xl">

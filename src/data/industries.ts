@@ -24,26 +24,6 @@ export interface Industry {
 
 export const industries: Industry[] = [
   {
-    slug: "medical",
-    name: "Medical & Healthcare",
-    eyebrow: "Healthcare Uniforms",
-    description:
-      "Designed for the demands of clinical environments — our medical uniforms combine antimicrobial fabrics, ergonomic fits, and easy-care materials that stand up to 12-hour shifts and constant washing. From scrubs to lab coats, every piece is built to perform without compromising comfort or hygiene standards.",
-    shopPath: "/products/medical-wear",
-    productCount: 16,
-    image:
-      "https://res.cloudinary.com/dipkbpinx/image/upload/v1788938310/weaverbird/products/bsdlmd5g6lowhknqrx1t.jpg",
-    features: [
-      "Antimicrobial fabric",
-      "Comfortable for long shifts",
-      "Easy-care materials",
-      "Men's and women's cuts",
-      "Custom embroidery available",
-      "Free design consultation",
-    ],
-    icon: Hospital,
-  },
-  {
     slug: "school",
     name: "School & Education",
     eyebrow: "Education Uniforms",
@@ -63,6 +43,27 @@ export const industries: Industry[] = [
     ],
     icon: GraduationCap,
   },
+  {
+    slug: "medical",
+    name: "Medical & Healthcare",
+    eyebrow: "Healthcare Uniforms",
+    description:
+      "Designed for the demands of clinical environments — our medical uniforms combine antimicrobial fabrics, ergonomic fits, and easy-care materials that stand up to 12-hour shifts and constant washing. From scrubs to lab coats, every piece is built to perform without compromising comfort or hygiene standards.",
+    shopPath: "/products/medical-wear",
+    productCount: 16,
+    image:
+      "https://res.cloudinary.com/dipkbpinx/image/upload/v1788938310/weaverbird/products/bsdlmd5g6lowhknqrx1t.jpg",
+    features: [
+      "Antimicrobial fabric",
+      "Comfortable for long shifts",
+      "Easy-care materials",
+      "Men's and women's cuts",
+      "Custom embroidery available",
+      "Free design consultation",
+    ],
+    icon: Hospital,
+  },
+
   {
     slug: "corporate",
     name: "Corporate & Office",
@@ -172,7 +173,7 @@ export const industries: Industry[] = [
     shopPath: "/products/workwear-overalls",
     productCount: 20,
     image:
-      "https://res.cloudinary.com/dipkbpinx/image/upload/v1788938410/weaverbird/products/bonjwp1l3amfnyhswcbw.jpg",
+      "https://res.cloudinary.com/dipkbpinx/image/upload/v1797323776/weaverbird/products/cccnblgrlvdcravix8vo.jpg",
     features: [
       "Durable outdoor fabrics",
       "Protective workwear options",
