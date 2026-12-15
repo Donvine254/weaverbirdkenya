@@ -28,18 +28,18 @@ export function Industries() {
 
         {/* ---------------- Mobile ---------------- */}
         <div className="mt-7 space-y-2.5 sm:hidden">
-          {industries.map(({ icon: Icon, title, subtitle, image, link }) => (
+          {industries.map(({ slug, icon: Icon, name, eyebrow, image, shopPath }) => (
             <Link
-              key={title}
-              to={link}
-              aria-label={`Explore ${title}`}
+              key={slug}
+              to={shopPath}
+              aria-label={`Explore ${name}`}
               className="group flex items-center overflow-hidden rounded-xl border border-black/[0.06] bg-white shadow-sm transition hover:shadow-md"
             >
               {/* Image */}
               <div className="h-[76px] w-[92px] shrink-0 overflow-hidden">
                 <img
                   src={image}
-                  alt={title}
+                  alt={name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -51,9 +51,9 @@ export function Industries() {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-bold text-foreground">{title}</h3>
+                  <h3 className="truncate text-sm font-bold text-foreground">{name}</h3>
 
-                  <p className="mt-0.5 truncate text-[11px] text-gray-500">{subtitle}</p>
+                  <p className="mt-0.5 truncate text-[11px] text-gray-500">{eyebrow}</p>
                 </div>
 
                 <ArrowRight
@@ -66,49 +66,91 @@ export function Industries() {
         </div>
 
         {/* ---------------- Tablet / Desktop ---------------- */}
-        <div className="mt-8 hidden grid-cols-2 gap-4 sm:grid lg:grid-cols-3">
-          {industries.map(({ icon: Icon, title, subtitle, image, link }) => (
-            <Link
-              key={title}
-              to={link}
-              aria-label={`Explore ${title}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              {/* Image */}
-              <img
-                src={image}
-                alt={title}
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-              />
+        <div className="mt-8 hidden auto-rows-[135px] grid-cols-2 gap-3 sm:grid sm:gap-4 md:auto-rows-[150px] md:grid-cols-4 lg:auto-rows-[165px]">
+          {industries.map(({ slug, icon: Icon, name, eyebrow, description, image, shopPath }) => {
+            const isFeatured = slug === "medical" || slug === "school";
 
-              {/* Dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+            return (
+              <Link
+                key={slug}
+                to={shopPath}
+                aria-label={`Explore ${name}`}
+                className={`group relative overflow-hidden rounded-2xl bg-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                  isFeatured ? "col-span-2 row-span-2" : ""
+                }`}
+              >
+                <img
+                  src={image}
+                  alt={name}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                />
 
-              {/* Icon */}
-              <div className="absolute bottom-[74px] left-4 flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-white shadow-lg ring-1 ring-white/20 sm:left-5">
-                <Icon size={18} strokeWidth={1.8} />
-              </div>
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t ${
+                    isFeatured
+                      ? "from-black/90 via-black/30 to-black/5"
+                      : "from-black/85 via-black/20 to-transparent"
+                  }`}
+                />
 
-              {/* Text */}
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
-                <div className="min-w-0">
-                  <h3 className="text-base font-bold leading-tight text-white lg:text-lg">
-                    {title}
-                  </h3>
+                {isFeatured && (
+                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-maroon shadow-sm">
+                    Featured
+                  </span>
+                )}
 
-                  <p className="mt-1 line-clamp-1 text-xs text-white/75 lg:text-sm">{subtitle}</p>
+                <div
+                  className={`absolute right-3 top-3 flex items-center justify-center rounded-full bg-maroon text-white shadow-lg ring-1 ring-white/20 ${
+                    isFeatured ? "h-11 w-11 sm:right-4 sm:top-4" : "h-9 w-9"
+                  }`}
+                >
+                  <Icon size={isFeatured ? 20 : 16} strokeWidth={1.8} />
                 </div>
 
-                {/* Arrow */}
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-foreground shadow-sm transition-all duration-300 group-hover:bg-maroon group-hover:text-white">
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 cursor-pointer"
-                  />
+                <div
+                  className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 ${
+                    isFeatured ? "p-5 sm:p-6" : "p-3 sm:p-4"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    {isFeatured ? (
+                      <>
+                        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/75 sm:text-xs">
+                          {eyebrow}
+                        </p>
+                        <h3 className="text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
+                          {name}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 max-w-xl text-xs leading-relaxed text-white/80 sm:text-sm">
+                          {description}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h3 className="line-clamp-2 text-sm font-bold leading-tight text-white md:text-base">
+                          {name}
+                        </h3>
+                        <p className="mt-1 line-clamp-1 text-[11px] text-white/75 lg:text-xs">
+                          {eyebrow}
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  <div
+                    className={`flex shrink-0 items-center justify-center rounded-full bg-white text-foreground shadow-sm transition-all duration-300 group-hover:bg-maroon group-hover:text-white ${
+                      isFeatured ? "h-10 w-10" : "h-8 w-8"
+                    }`}
+                  >
+                    <ArrowRight
+                      size={isFeatured ? 18 : 15}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
 
         {/* ---------------- Trust strip ---------------- */}

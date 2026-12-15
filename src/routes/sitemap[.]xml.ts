@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { ARTICLE_POSTS } from "@/data/blog";
+import { locations } from "@/data/locations";
 import { AllProductCategories } from "@/data/products";
 
 const BASE_URL = "https://weaverbirdkenya.com";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/services", changefreq: "monthly", priority: "0.9" },
           { path: "/products", changefreq: "monthly", priority: "0.9" },
           { path: "/branches", changefreq: "monthly", priority: "0.8" },
+          { path: "/locations", changefreq: "monthly", priority: "0.8" },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           { path: "/quote", changefreq: "monthly", priority: "0.9" },
           { path: "/blog/uniform-care", changefreq: "yearly", priority: "0.6" },
@@ -35,6 +37,11 @@ export const Route = createFileRoute("/sitemap.xml")({
             path: `/blog/${p.slug}`,
             changefreq: "yearly" as const,
             priority: "0.6",
+          })),
+          ...locations.map((location) => ({
+            path: `/locations/${location.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.8",
           })),
         ];
 

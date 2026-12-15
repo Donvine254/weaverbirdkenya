@@ -54,7 +54,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 export function Header({ current = "Home" }: { current?: string }) {
   const links: { label: string; to?: string; href?: string }[] = [
     { label: "Home", to: "/" },
-    { label: "Industries", href: "/#industries" },
+    { label: "Industries", href: "/industries" },
     { label: "Products", to: "/products" },
     { label: "Services", to: "/services" },
     { label: "Branches", to: "/branches" },

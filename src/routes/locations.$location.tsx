@@ -98,7 +98,7 @@ export default function LocationDetailPage({ location }: { location: LocationCar
         </ol>
       </nav>
       {/* Hero */}
-      <section className="relative h-[360px] md:h-[440px] flex items-center justify-center overflow-hidden">
+      <section className="relative h-90 md:h-110 flex items-center justify-center overflow-hidden">
         <img
           src={location.imageUrl}
           alt={`${location.name} uniforms delivery area`}
@@ -126,7 +126,7 @@ export default function LocationDetailPage({ location }: { location: LocationCar
             </Link>
             <Link
               to="/quote"
-              className="cursor-pointer rounded-md border-2 border-primary-foreground/30 px-6 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary-foreground hover:text-primary"
+              className="hidden sm:block cursor-pointer rounded-md border-2 border-primary-foreground/30 px-6 py-3 text-sm font-bold text-primary-foreground transition-all hover:bg-primary-foreground hover:text-primary"
             >
               Request a Quote
             </Link>
@@ -215,7 +215,7 @@ export default function LocationDetailPage({ location }: { location: LocationCar
                 <p className="text-sm font-semibold text-primary">{location.address}</p>
               </div>
             )}
-            <div className="h-[320px] overflow-hidden rounded-2xl border border-border md:h-[400px]">
+            <div className="h-80 overflow-hidden rounded-2xl border border-border md:h-[400px]">
               <iframe
                 src={location.mapEmbed}
                 title={`${location.name} map`}
