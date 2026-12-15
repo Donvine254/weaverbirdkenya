@@ -135,7 +135,7 @@ function IndustrySection({ industry, index }: { industry: Industry; index: numbe
             />
             <div className="absolute inset-0 bg-linear-to-t from-primary-darker/75 via-primary-darker/10 to-transparent" />
             <span className="absolute left-4 top-4 rounded-full bg-maroon px-4 py-2 text-xs font-bold text-primary-foreground shadow-md">
-              {industry.productCount} Products
+              {industry.productCount}+ Products
             </span>
             <div className="absolute bottom-5 left-5 text-primary-foreground drop-shadow-md">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/85">

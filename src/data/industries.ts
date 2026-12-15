@@ -30,7 +30,7 @@ export const industries: Industry[] = [
     description:
       "Smart, durable, and easy to care for — our school uniforms are designed to survive the school day and look great doing it, with grow-room allowances and adjustable features. We work directly with school administrators to match exact colour specifications, add crests, and meet every dress code requirement.",
     shopPath: "/products/school-uniforms",
-    productCount: 32,
+    productCount: 64,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1787920184/weaverbird/products/q1y64ybehztnzg8gs46e.jpg",
     features: [
@@ -50,7 +50,7 @@ export const industries: Industry[] = [
     description:
       "Designed for the demands of clinical environments — our medical uniforms combine antimicrobial fabrics, ergonomic fits, and easy-care materials that stand up to 12-hour shifts and constant washing. From scrubs to lab coats, every piece is built to perform without compromising comfort or hygiene standards.",
     shopPath: "/products/medical-wear",
-    productCount: 16,
+    productCount: 46,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788938310/weaverbird/products/bsdlmd5g6lowhknqrx1t.jpg",
     features: [
@@ -71,7 +71,7 @@ export const industries: Industry[] = [
     description:
       "Your team is your brand. Our corporate uniform range is designed to project professionalism, consistency, and confidence in every customer-facing role — from tailored blazers to branded polo shirts, we help you build a cohesive corporate identity.",
     shopPath: "/products/corporate-wear",
-    productCount: 12,
+    productCount: 20,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788163761/weaverbird/products/uyki7qzgicpplaclxasb.jpg",
     features: [
@@ -91,7 +91,7 @@ export const industries: Industry[] = [
     description:
       "Safety is non-negotiable on the job site. Our industrial workwear range keeps your team protected and comfortable in tough conditions — from overalls to hi-vis jackets, every piece meets KEBS and ISO safety standards and is engineered for the demands of real work.",
     shopPath: "/products/workwear-overalls",
-    productCount: 20,
+    productCount: 30,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788938410/weaverbird/products/bonjwp1l3amfnyhswcbw.jpg",
     features: [
@@ -111,7 +111,7 @@ export const industries: Industry[] = [
     description:
       "First impressions matter in hospitality. Our range covers everything from front-of-house elegance to back-of-house functionality — chef jackets, server aprons, hotel vests, and housekeeping uniforms built for heat, spills and daily washing.",
     shopPath: "/products/hospitality-wear",
-    productCount: 16,
+    productCount: 36,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788934209/weaverbird/products/w7cdgjj4suc3hsw3shcr.jpg",
     features: [
@@ -131,7 +131,7 @@ export const industries: Industry[] = [
     description:
       "Celebrate African heritage through shukas and heritage-inspired apparel, alongside distinctive uniforms for tour guides, lodges, and cultural experiences. Bold patterns, authentic fabrics, and finishes that tell a story.",
     shopPath: "/products/shukas-heritage",
-    productCount: 12,
+    productCount: 20,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788545785/weaverbird/uhcxkgl1sb7sfkpevaxw.jpg",
     features: [
@@ -191,7 +191,7 @@ export const industries: Industry[] = [
     description:
       "Performance meets identity. Our sports uniform range is built for athletes who demand the best — moisture-wicking jerseys, durable kits and team colours that last. From school sports days to professional leagues.",
     shopPath: "/products/tracksuits-sportswear",
-    productCount: 12,
+    productCount: 25,
     image:
       "https://res.cloudinary.com/dipkbpinx/image/upload/v1788937991/weaverbird/products/fd7kexllrbzeewrskx4s.jpg",
     features: [
