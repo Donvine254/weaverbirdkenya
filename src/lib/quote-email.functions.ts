@@ -1,13 +1,20 @@
 import { createServerFn } from "@tanstack/react-start";
+import { isValidEmail } from "./email-validation";
 import { sendEmail } from "./email.server";
 import { QuoteRequestEmailTemplate, type QuoteEmailData, type GarmentItem } from "./template";
 
 const BUSINESS_EMAIL = "quotes@weaverbirdkenya.com";
+const MIN_FORM_COMPLETION_MS = 3_000;
+
+type QuoteSubmission = QuoteEmailData & {
+  website: string;
+  startedAt: number;
+};
 
 export const sendQuoteRequest = createServerFn({
   method: "POST",
 })
-  .validator((data: QuoteEmailData) => {
+  .validator((data: QuoteSubmission) => {
     if (
       !data.reference?.trim() ||
       !data.orgName?.trim() ||
@@ -19,7 +26,21 @@ export const sendQuoteRequest = createServerFn({
       throw new Error("Please complete all required fields.");
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    if (typeof data.website !== "string" || data.website.trim()) {
+      throw new Error("Unable to submit this request. Please try again.");
+    }
+
+    const now = Date.now();
+    if (
+      !Number.isSafeInteger(data.startedAt) ||
+      data.startedAt > now ||
+      now - data.startedAt < MIN_FORM_COMPLETION_MS
+    ) {
+      throw new Error("Please take a moment to review your request before submitting.");
+    }
+
+    const email = data.email.trim();
+    if (!isValidEmail(email)) {
       throw new Error("Please provide a valid email address.");
     }
 
@@ -37,7 +58,7 @@ export const sendQuoteRequest = createServerFn({
       throw new Error("Invalid branding information.");
     }
 
-    return data;
+    return { ...data, email };
   })
   .handler(async ({ data }) => {
     try {
@@ -62,6 +83,9 @@ export const sendQuoteRequest = createServerFn({
       };
     } catch (error) {
       console.error("Quote email failed:", error);
-      throw new Error("We could not submit your quote request. Please try again.", error.message);
+      const e = error as Error;
+      throw new Error("We could not submit your quote request. Please try again.", {
+        cause: e.message,
+      });
     }
   });

@@ -19,6 +19,7 @@ import EmailStatusDialog, { type EmailStatus } from "@/components/email-status";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { sendQuoteRequest } from "@/lib/quote-email.functions";
+import { isValidEmail } from "@/lib/email-validation";
 
 const GARMENT_TYPES = [
   "Dress",
@@ -91,6 +92,8 @@ type QuoteEmailData = {
   contact: string;
   phone: string;
   email: string;
+  website: string;
+  startedAt: number;
   pobox?: string;
   town: string;
   neededBy?: string;
@@ -104,6 +107,13 @@ function makeRef(): string {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, "0");
   return `WB-QR-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+function getTomorrowDate(): string {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
 }
 
 export const Route = createFileRoute("/quote")({
@@ -215,6 +225,7 @@ function PageHero() {
 function QuoteForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const quoteRef = useMemo(() => makeRef(), []);
+  const formStartedAt = useMemo(() => Date.now(), []);
   const [orgType, setOrgType] = useState<string>("");
   const [branding, setBranding] = useState<string[]>([]);
   const [rows, setRows] = useState<GarmentRow[]>([
@@ -282,6 +293,8 @@ function QuoteForm() {
       contact: g("contact"),
       phone: g("phone"),
       email: g("email"),
+      website: g("website"),
+      startedAt: formStartedAt,
       pobox: g("pobox") || undefined,
       town: g("town"),
       neededBy: g("neededBy") || undefined,
@@ -350,6 +363,10 @@ function QuoteForm() {
             onInput={syncFieldProgress}
             className="overflow-hidden rounded-2xl border bg-card shadow-md"
           >
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             {/* Accent top bar */}
             <div
               className="flex items-center justify-between px-6 py-4 sm:px-10"
@@ -386,7 +403,27 @@ function QuoteForm() {
                     />
                   </Field>
                   <Field label="Email address" required>
-                    <input name="email" type="email" required className={inputCls} />
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      maxLength={254}
+                      autoComplete="email"
+                      pattern="[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+"
+                      title="Enter a valid email address, such as name@example.com."
+                      onBlur={(event) => {
+                        const email = event.currentTarget.value.trim();
+                        if (email && !isValidEmail(email)) {
+                          event.currentTarget.setCustomValidity(
+                            "Enter a valid email address, such as name@example.com.",
+                          );
+                        } else {
+                          event.currentTarget.setCustomValidity("");
+                        }
+                      }}
+                      onChange={(event) => event.currentTarget.setCustomValidity("")}
+                      className={inputCls}
+                    />
                   </Field>
                   <Field label="P.O. Box">
                     <input name="pobox" className={inputCls} />
@@ -395,7 +432,12 @@ function QuoteForm() {
                     <input name="town" required className={inputCls} />
                   </Field>
                   <Field label="Needed by">
-                    <input name="neededBy" type="date" className={inputCls} />
+                    <input
+                      name="neededBy"
+                      type="date"
+                      min={getTomorrowDate()}
+                      className={inputCls}
+                    />
                   </Field>
                 </div>
               </Fieldset>
