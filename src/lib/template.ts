@@ -277,13 +277,12 @@ export const QuoteRequestEmailTemplate = (data: QuoteEmailData) => {
           <tr>
             <td align="center" style="background-color:#f3f6f3;border-top:1px solid #e5ebe6;padding:25px 20px;">
               <p style="margin:0 0 7px;color:#173d32;font-size:14px;font-weight:bold;">
-                WEAVERBIRD GARMENTS MANUFACTURERS LTD.
+               WEAVERBIRD GARMENT MANUFACTURERS LTD.
               </p>
 
               <p style="margin:0 0 12px;color:#64748b;font-size:11px;">
                 Quality Garments. Trusted Craftsmanship.
               </p>
-
               <p style="margin:0;color:#64748b;font-size:11px;line-height:1.8;">
                 <a href="https://weaverbirdkenya.com" style="color:#7c2538;text-decoration:none;">
                   www.weaverbirdkenya.com
@@ -291,17 +290,14 @@ export const QuoteRequestEmailTemplate = (data: QuoteEmailData) => {
                 <br/>
                 +254 722 264 464
               </p>
-
               <p style="margin:18px 0 0;color:#9aa49e;font-size:10px;">
                 This is an automatically generated internal notification.
                 <br/>
-                © ${new Date().getFullYear()} Weaverbird Garments Manufacturers Ltd.
+                © ${new Date().getFullYear()} Weaverbird Garment Manufacturers Ltd.
               </p>
             </td>
           </tr>
-
         </table>
-
       </td>
     </tr>
   </table>

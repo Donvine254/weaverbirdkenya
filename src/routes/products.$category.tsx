@@ -20,11 +20,12 @@ import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
 import { AllProductCategories } from "@/data/products";
 import { productColors } from "@/data/colors";
+import { getProductInquiryHref, handleProductInquiry } from "@/lib/product-inquiry";
 
 type Category = (typeof AllProductCategories.categories)[number];
 type ProductItem = Category["products"][number];
 
-const BASE = "https://weaverbirdkenya.lovable.app";
+const BASE = "https://weaverbirdkenya.com";
 
 function findCategory(slug: string) {
   return AllProductCategories.categories.find((c) => c.id === slug);
@@ -379,19 +380,27 @@ function CategoryPage() {
 
 function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: string }) {
   const colors = productColors[categoryId]?.[item.name]?.colors ?? [];
+  const imageDownloadUrl = item.image?.replace("/image/upload/", "/image/upload/fl_attachment/");
+  const whatsappHref = getProductInquiryHref(item.name, item.image);
 
   const visibleColors = colors.slice(0, 6);
   const remainingColors = colors.length - visibleColors.length;
   return (
     <li className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-card shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div
-        className="relative aspect-[4/3] overflow-hidden bg-cover bg-center"
+        className="relative aspect-[4/3] overflow-hidden"
         style={{
-          backgroundImage: item.image
-            ? `url("${item.image}")`
-            : "linear-gradient(135deg, oklch(0.22 0.07 155) 0%, oklch(0.13 0.05 155) 100%)",
+          background: "linear-gradient(135deg, oklch(0.22 0.07 155) 0%, oklch(0.13 0.05 155) 100%)",
         }}
       >
+        {item.image && (
+          <img
+            src={item.image}
+            alt={`${item.name} sample`}
+            loading="lazy"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
         {!item.image && (
           <div className="absolute inset-0 flex items-center justify-center">
             <Shirt className="h-14 w-14 text-white/25" aria-hidden="true" />
@@ -400,6 +409,17 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
         <span className="absolute bottom-3 left-3 rounded-full bg-black/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/90 backdrop-blur-sm">
           Sample
         </span>
+        {imageDownloadUrl && (
+          <a
+            href={imageDownloadUrl}
+            download
+            aria-label={`Download ${item.name} sample image`}
+            title="Download sample image"
+            className="absolute bottom-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-bold" style={{ color: "var(--primary-darker)" }}>
@@ -438,14 +458,17 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
             )}
           </div>
         )}
-        <Link
-          to="/quote"
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => handleProductInquiry(event, item.name, item.image)}
           className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold"
           style={{ color: "var(--color-maroon)" }}
         >
           Enquire about this product{" "}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-        </Link>
+        </a>
       </div>
     </li>
   );
