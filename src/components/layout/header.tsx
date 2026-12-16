@@ -128,7 +128,7 @@ export function Header({ current = "Home" }: { current?: string }) {
       <aside
         aria-label="Back to school offers"
         className="h-fit w-full px-4 py-2 text-center text-sm font-medium text-white"
-        style={{ background: "var(--color-maroon)" }}
+        style={{ background: "var(--accent-red)" }}
       >
         Back to School Offers — Get your school uniforms and supplies ready for the new school year!
       </aside>
@@ -268,7 +268,7 @@ export function Header({ current = "Home" }: { current?: string }) {
         <Link
           to="/quote"
           className="group hidden items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-95 lg:inline-flex"
-          style={{ background: "var(--color-maroon)", boxShadow: "var(--shadow-red)" }}
+          style={{ background: "var(--accent-red)", boxShadow: "var(--shadow-red)" }}
         >
           Get a Quote{" "}
           <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
