@@ -1,0 +1,8 @@
+RewriteEngine On
+
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^service\.html$ / [R=301,L]
+RewriteRule ^training\.html$ / [R=301,L]
+RewriteRule ^shop$ / [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^shop\.html$ / [R=301,L]

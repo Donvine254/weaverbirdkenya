@@ -15,11 +15,17 @@ import { Route as BranchesRouteImport } from './routes/branches'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DownloadsRouteImport } from './routes/downloads'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
+import { Route as IndexDotphpRouteImport } from './routes/index[.]php'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as ServiceDothtmlRouteImport } from './routes/service[.]html'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ShopDothtmlRouteImport } from './routes/shop[.]html'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TrainingDothtmlRouteImport } from './routes/training[.]html'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BlogUniformCareRouteImport } from './routes/blog.uniform-care'
@@ -62,6 +68,16 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
+  id: '/index.html',
+  path: '/index.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexDotphpRoute = IndexDotphpRouteImport.update({
+  id: '/index.php',
+  path: '/index.php',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndustriesRoute = IndustriesRouteImport.update({
   id: '/industries',
   path: '/industries',
@@ -77,14 +93,34 @@ const QuoteRoute = QuoteRouteImport.update({
   path: '/quote',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServiceDothtmlRoute = ServiceDothtmlRouteImport.update({
+  id: '/service.html',
+  path: '/service.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopDothtmlRoute = ShopDothtmlRouteImport.update({
+  id: '/shop.html',
+  path: '/shop.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingDothtmlRoute = TrainingDothtmlRouteImport.update({
+  id: '/training.html',
+  path: '/training.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -151,11 +187,17 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/index.php': typeof IndexDotphpRoute
   '/industries': typeof IndustriesRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
+  '/service.html': typeof ServiceDothtmlRoute
   '/services': typeof ServicesRoute
+  '/shop': typeof ShopRoute
+  '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -175,11 +217,17 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/index.php': typeof IndexDotphpRoute
   '/industries': typeof IndustriesRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
+  '/service.html': typeof ServiceDothtmlRoute
   '/services': typeof ServicesRoute
+  '/shop': typeof ShopRoute
+  '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -200,11 +248,17 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/downloads': typeof DownloadsRoute
   '/faq': typeof FaqRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/index.php': typeof IndexDotphpRoute
   '/industries': typeof IndustriesRoute
   '/policies': typeof PoliciesRoute
   '/quote': typeof QuoteRoute
+  '/service.html': typeof ServiceDothtmlRoute
   '/services': typeof ServicesRoute
+  '/shop': typeof ShopRoute
+  '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -226,11 +280,17 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
+    | '/index.html'
+    | '/index.php'
     | '/industries'
     | '/policies'
     | '/quote'
+    | '/service.html'
     | '/services'
+    | '/shop'
+    | '/shop.html'
     | '/sitemap.xml'
+    | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
     | '/locations/$location'
@@ -250,11 +310,17 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
+    | '/index.html'
+    | '/index.php'
     | '/industries'
     | '/policies'
     | '/quote'
+    | '/service.html'
     | '/services'
+    | '/shop'
+    | '/shop.html'
     | '/sitemap.xml'
+    | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
     | '/locations/$location'
@@ -274,11 +340,17 @@ export interface FileRouteTypes {
     | '/contact'
     | '/downloads'
     | '/faq'
+    | '/index.html'
+    | '/index.php'
     | '/industries'
     | '/policies'
     | '/quote'
+    | '/service.html'
     | '/services'
+    | '/shop'
+    | '/shop.html'
     | '/sitemap.xml'
+    | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
     | '/locations/$location'
@@ -299,11 +371,17 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DownloadsRoute: typeof DownloadsRoute
   FaqRoute: typeof FaqRoute
+  IndexDothtmlRoute: typeof IndexDothtmlRoute
+  IndexDotphpRoute: typeof IndexDotphpRoute
   IndustriesRoute: typeof IndustriesRoute
   PoliciesRoute: typeof PoliciesRoute
   QuoteRoute: typeof QuoteRoute
+  ServiceDothtmlRoute: typeof ServiceDothtmlRoute
   ServicesRoute: typeof ServicesRoute
+  ShopRoute: typeof ShopRoute
+  ShopDothtmlRoute: typeof ShopDothtmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TrainingDothtmlRoute: typeof TrainingDothtmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogUniformCareRoute: typeof BlogUniformCareRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
@@ -361,6 +439,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/index.html': {
+      id: '/index.html'
+      path: '/index.html'
+      fullPath: '/index.html'
+      preLoaderRoute: typeof IndexDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index.php': {
+      id: '/index.php'
+      path: '/index.php'
+      fullPath: '/index.php'
+      preLoaderRoute: typeof IndexDotphpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries': {
       id: '/industries'
       path: '/industries'
@@ -382,6 +474,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/service.html': {
+      id: '/service.html'
+      path: '/service.html'
+      fullPath: '/service.html'
+      preLoaderRoute: typeof ServiceDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -389,11 +488,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop.html': {
+      id: '/shop.html'
+      path: '/shop.html'
+      fullPath: '/shop.html'
+      preLoaderRoute: typeof ShopDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/training.html': {
+      id: '/training.html'
+      path: '/training.html'
+      fullPath: '/training.html'
+      preLoaderRoute: typeof TrainingDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -483,11 +603,17 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DownloadsRoute: DownloadsRoute,
   FaqRoute: FaqRoute,
+  IndexDothtmlRoute: IndexDothtmlRoute,
+  IndexDotphpRoute: IndexDotphpRoute,
   IndustriesRoute: IndustriesRoute,
   PoliciesRoute: PoliciesRoute,
   QuoteRoute: QuoteRoute,
+  ServiceDothtmlRoute: ServiceDothtmlRoute,
   ServicesRoute: ServicesRoute,
+  ShopRoute: ShopRoute,
+  ShopDothtmlRoute: ShopDothtmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TrainingDothtmlRoute: TrainingDothtmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogUniformCareRoute: BlogUniformCareRoute,
   LocationsLocationRoute: LocationsLocationRoute,
