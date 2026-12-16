@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   RotateCcw,
   ClipboardList,
+  ClipboardCheck,
   Phone,
   MapPin,
   Clock,
@@ -741,13 +742,13 @@ function QuoteForm() {
 
               {/* Footer */}
               <div className="mt-8 border-t border-dashed pt-6">
-                <div className="flex flex-col gap-3 sm:flex-row">
+                <div className="flex flex-row items-center gap-2">
                   <button
                     type="reset"
                     onClick={handleReset}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-[var(--color-maroon)] px-5 py-3 text-sm font-semibold text-[var(--color-maroon)] transition-all hover:bg-[var(--color-maroon)] hover:text-white active:scale-95 sm:flex-none"
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--color-maroon)] px-2.5 py-2 text-xs font-semibold text-[var(--color-maroon)] transition-all hover:bg-[var(--color-maroon)] hover:text-white active:scale-95 sm:gap-2 sm:px-5 sm:py-3 sm:text-sm sm:flex-none"
                   >
-                    <RotateCcw className="h-4 w-4" />
+                    <RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     Reset
                   </button>
                   <button
@@ -760,13 +761,14 @@ function QuoteForm() {
                   </button>
                   <button
                     type="submit"
-                    className="group cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[var(--color-maroon)] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[var(--primary)] hover:shadow-lg active:scale-95"
+                    className="group inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-[var(--color-maroon)] px-3 py-2.5 text-xs font-semibold text-white shadow-md transition-all hover:bg-[var(--primary)] hover:shadow-lg active:scale-95 sm:px-5 sm:py-3 sm:text-sm"
                     style={{
                       boxShadow: "0 10px 25px -10px oklch(0.293 0.137 19.5 / 0.55)",
                     }}
                   >
-                    Submit Quote
-                    <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span className="sm:hidden">Submit</span>
+                    <span className="hidden sm:inline">Submit Quote</span>
+                    <ClipboardCheck className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </div>
                 <p className="mt-4 text-center text-xs text-muted-foreground sm:text-left">
