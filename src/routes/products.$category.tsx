@@ -20,7 +20,7 @@ import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
 import { AllProductCategories } from "@/data/products";
 import { productColors } from "@/data/colors";
-import { getProductInquiryHref, handleProductInquiry } from "@/lib/product-inquiry";
+import { getProductInquiryHref } from "@/lib/product-inquiry";
 
 type Category = (typeof AllProductCategories.categories)[number];
 type ProductItem = Category["products"][number];
@@ -462,7 +462,6 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(event) => handleProductInquiry(event, item.name, item.image)}
           className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold"
           style={{ color: "var(--color-maroon)" }}
         >
