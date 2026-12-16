@@ -3,10 +3,10 @@
   "framework": "tanstack-start",
   "redirects": [
     { "source": "/index.html", "destination": "/", "statusCode": 301 },
-    { "source": "/service.html", "destination": "/", "statusCode": 301 },
+    { "source": "/service.html", "destination": "/services", "statusCode": 301 },
     { "source": "/training.html", "destination": "/", "statusCode": 301 },
-    { "source": "/shop", "destination": "/", "statusCode": 301 },
+    { "source": "/shop", "destination": "/products", "statusCode": 301 },
     { "source": "/index.php", "destination": "/", "statusCode": 301 },
-    { "source": "/shop.html", "destination": "/", "statusCode": 301 }
+    { "source": "/shop.html", "destination": "/products", "statusCode": 301 }
   ]
 }
