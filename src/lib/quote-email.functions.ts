@@ -49,8 +49,14 @@ export const sendQuoteRequest = createServerFn({
     }
 
     for (const garment of data.garments as GarmentItem[]) {
-      if (!garment.type?.trim() || !Number.isInteger(garment.quantity) || garment.quantity < 1) {
-        throw new Error("Please check your garment quantities.");
+      if (
+        !garment.type?.trim() ||
+        !Number.isInteger(garment.quantity) ||
+        garment.quantity < 1 ||
+        (garment.color !== undefined &&
+          (typeof garment.color !== "string" || garment.color.length > 80))
+      ) {
+        throw new Error("Please check your garment details and quantities.");
       }
     }
 

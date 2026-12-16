@@ -1,6 +1,7 @@
 export type GarmentItem = {
   type: string;
   quantity: number;
+  color?: string;
   notes?: string;
   description?: string;
 };
@@ -50,6 +51,9 @@ export const QuoteRequestEmailTemplate = (data: QuoteEmailData) => {
           </td>
           <td style="padding:14px 12px;text-align:center;border-bottom:1px solid #e8ece9;font-weight:600;color:#173d32;">
             ${garment.quantity}
+          </td>
+          <td style="padding:14px 12px;border-bottom:1px solid #e8ece9;color:#64748b;">
+            ${formatValue(garment.color)}
           </td>
           <td style="padding:14px 12px;border-bottom:1px solid #e8ece9;color:#64748b;">
             ${formatValue(garment.notes)}
@@ -195,6 +199,7 @@ export const QuoteRequestEmailTemplate = (data: QuoteEmailData) => {
                   <tr style="background-color:#173d32;">
                     <th align="left" style="padding:12px;color:#ffffff;font-size:11px;">GARMENT</th>
                     <th align="center" style="padding:12px;color:#ffffff;font-size:11px;">QTY</th>
+                    <th align="left" style="padding:12px;color:#ffffff;font-size:11px;">COLOR / PATTERN</th>
                     <th align="left" style="padding:12px;color:#ffffff;font-size:11px;">SIZE / NOTES</th>
                   </tr>
                 </thead>

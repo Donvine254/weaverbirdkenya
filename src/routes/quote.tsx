@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   Plus,
   X,
   Send,
+  Eye,
+  CircleHelp,
   CheckCircle2,
   RotateCcw,
   ClipboardList,
@@ -46,6 +49,26 @@ const GARMENT_TYPES = [
   "Other",
 ] as const;
 
+const FABRIC_COLORS = [
+  "White",
+  "Black",
+  "Blue",
+  "Royal blue",
+  "Navy blue",
+  "Dark blue",
+  "Brown",
+  "Grey",
+  "Green",
+  "Dark green",
+  "Red",
+  "Maroon",
+  "Yellow",
+  "Orange",
+  "Purple",
+  "Pink",
+  "Checked / checkered",
+] as const;
+
 const ORG_TYPES = [
   "School / College",
   "Corporate / Office",
@@ -75,12 +98,15 @@ type GarmentRow = {
   type: string;
   otherDesc: string;
   qty: string;
+  color: string;
+  otherColor: string;
   notes: string;
 };
 
 type GarmentItem = {
   type: string;
   quantity: number;
+  color?: string;
   notes?: string;
   description?: string;
 };
@@ -229,10 +255,20 @@ function QuoteForm() {
   const [orgType, setOrgType] = useState<string>("");
   const [branding, setBranding] = useState<string[]>([]);
   const [rows, setRows] = useState<GarmentRow[]>([
-    { id: crypto.randomUUID(), type: "", otherDesc: "", qty: "", notes: "" },
+    {
+      id: crypto.randomUUID(),
+      type: "",
+      otherDesc: "",
+      qty: "",
+      color: "",
+      otherColor: "",
+      notes: "",
+    },
   ]);
   const [emailStatus, setEmailStatus] = useState<EmailStatus>("idle");
   const [emailMessage, setEmailMessage] = useState("");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewData, setPreviewData] = useState<QuoteEmailData | null>(null);
 
   const [orgDone, setOrgDone] = useState(false);
   const [remarksDone, setRemarksDone] = useState(false);
@@ -255,7 +291,17 @@ function QuoteForm() {
     formRef.current?.reset();
     setOrgType("");
     setBranding([]);
-    setRows([{ id: crypto.randomUUID(), type: "", otherDesc: "", qty: "", notes: "" }]);
+    setRows([
+      {
+        id: crypto.randomUUID(),
+        type: "",
+        otherDesc: "",
+        qty: "",
+        color: "",
+        otherColor: "",
+        notes: "",
+      },
+    ]);
     setOrgDone(false);
     setRemarksDone(false);
     setEmailStatus("idle");
@@ -273,20 +319,24 @@ function QuoteForm() {
   const addRow = () =>
     setRows((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), type: "", otherDesc: "", qty: "", notes: "" },
+      {
+        id: crypto.randomUUID(),
+        type: "",
+        otherDesc: "",
+        qty: "",
+        color: "",
+        otherColor: "",
+        notes: "",
+      },
     ]);
   const removeRow = (id: string) =>
     setRows((prev) => (prev.length > 1 ? prev.filter((r) => r.id !== id) : prev));
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (!orgType || emailStatus === "loading") return;
-
-    const fd = new FormData(e.currentTarget);
+  const collectQuoteData = (form: HTMLFormElement): QuoteEmailData => {
+    const fd = new FormData(form);
     const g = (k: string) => (fd.get(k) as string | null)?.trim() ?? "";
 
-    const data: QuoteEmailData = {
+    return {
       reference: quoteRef,
       orgName: g("orgName"),
       orgType,
@@ -301,6 +351,7 @@ function QuoteForm() {
       garments: rows.map((row) => ({
         type: row.type,
         quantity: Number(row.qty),
+        color: (row.color === "Other" ? row.otherColor : row.color).trim() || undefined,
         notes: row.notes.trim() || undefined,
         description: row.type === "Other" ? row.otherDesc.trim() : undefined,
       })),
@@ -308,6 +359,20 @@ function QuoteForm() {
       brandingDetails: g("brandingDetails") || undefined,
       remarks: g("remarks") || undefined,
     };
+  };
+
+  const openPreview = () => {
+    if (!formRef.current) return;
+    setPreviewData(collectQuoteData(formRef.current));
+    setPreviewOpen(true);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!orgType || emailStatus === "loading") return;
+
+    const data = collectQuoteData(e.currentTarget);
 
     // Show loading dialog immediately
     setEmailMessage("");
@@ -333,6 +398,8 @@ function QuoteForm() {
             type: "",
             otherDesc: "",
             qty: "",
+            color: "",
+            otherColor: "",
             notes: "",
           },
         ]);
@@ -443,7 +510,7 @@ function QuoteForm() {
               </Fieldset>
 
               {/* 02 Org type */}
-              <Fieldset num="02" title="What kind of organisation are you?">
+              <Fieldset num="02" title="What kind of organisation are you?" required>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {ORG_TYPES.map((o) => {
                     const active = orgType === o;
@@ -480,85 +547,130 @@ function QuoteForm() {
               {/* 03 Garments */}
               <Fieldset num="03" title="Garments needed">
                 <div className="space-y-3">
-                  {rows.map((r, idx) => (
-                    <div
-                      key={r.id}
-                      className="rounded-xl border bg-background p-4 shadow-sm"
-                      style={{ borderLeft: "3px solid var(--color-maroon)" }}
-                    >
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_120px_1.2fr_auto]">
-                        <div>
-                          <label className={labelCls} htmlFor={`garment-type-${idx}`}>
-                            Garment type
-                          </label>
-                          <select
-                            id={`garment-type-${idx}`}
-                            required
-                            value={r.type}
-                            onChange={(e) => updateRow(r.id, { type: e.target.value })}
-                            className={inputCls}
-                          >
-                            <option value="" disabled>
-                              Select…
-                            </option>
-                            {GARMENT_TYPES.map((g) => (
-                              <option key={g} value={g}>
-                                {g}
-                              </option>
-                            ))}
-                          </select>
-                          {r.type === "Other" && (
-                            <input
-                              aria-label={`Describe garment ${idx + 1}`}
+                  <div className="divide-y divide-dotted divide-border">
+                    {rows.map((r, idx) => (
+                      <div key={r.id} className="py-4 first:pt-0 last:pb-0">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1.1fr)_100px_minmax(0,1fr)_minmax(0,1.2fr)_auto]">
+                          <div>
+                            <label className={labelCls} htmlFor={`garment-type-${idx}`}>
+                              Garment type
+                              <RequiredIndicator />
+                            </label>
+                            <select
+                              id={`garment-type-${idx}`}
                               required
-                              value={r.otherDesc}
-                              onChange={(e) => updateRow(r.id, { otherDesc: e.target.value })}
-                              placeholder="Describe the garment"
-                              className={`${inputCls} mt-2`}
+                              value={r.type}
+                              onChange={(e) => updateRow(r.id, { type: e.target.value })}
+                              className={inputCls}
+                            >
+                              <option value="" disabled>
+                                Select…
+                              </option>
+                              {GARMENT_TYPES.map((g) => (
+                                <option key={g} value={g}>
+                                  {g}
+                                </option>
+                              ))}
+                            </select>
+                            {r.type === "Other" && (
+                              <div className="mt-2">
+                                <label className={labelCls} htmlFor={`garment-description-${idx}`}>
+                                  Describe garment
+                                  <RequiredIndicator />
+                                </label>
+                                <input
+                                  id={`garment-description-${idx}`}
+                                  required
+                                  value={r.otherDesc}
+                                  onChange={(e) => updateRow(r.id, { otherDesc: e.target.value })}
+                                  placeholder="Describe the garment"
+                                  className={inputCls}
+                                />
+                              </div>
+                            )}
+                          </div>
+                          <div>
+                            <label className={labelCls} htmlFor={`garment-qty-${idx}`}>
+                              Quantity
+                              <RequiredIndicator />
+                            </label>
+                            <input
+                              id={`garment-qty-${idx}`}
+                              required
+                              type="number"
+                              min={1}
+                              value={r.qty}
+                              onChange={(e) => updateRow(r.id, { qty: e.target.value })}
+                              placeholder="e.g. 200"
+                              className={inputCls}
                             />
-                          )}
-                        </div>
-                        <div>
-                          <label className={labelCls} htmlFor={`garment-qty-${idx}`}>
-                            Quantity
-                          </label>
-                          <input
-                            id={`garment-qty-${idx}`}
-                            required
-                            type="number"
-                            min={1}
-                            value={r.qty}
-                            onChange={(e) => updateRow(r.id, { qty: e.target.value })}
-                            placeholder="e.g. 200"
-                            className={inputCls}
-                          />
-                        </div>
-                        <div>
-                          <label className={labelCls} htmlFor={`garment-notes-${idx}`}>
-                            Size / notes
-                          </label>
-                          <input
-                            id={`garment-notes-${idx}`}
-                            value={r.notes}
-                            onChange={(e) => updateRow(r.id, { notes: e.target.value })}
-                            placeholder="e.g. mixed sizes 4-14"
-                            className={inputCls}
-                          />
-                        </div>
-                        <div className="flex items-end justify-end">
-                          <button
-                            type="button"
-                            onClick={() => removeRow(r.id)}
-                            disabled={rows.length === 1}
-                            aria-label={`Remove garment ${idx + 1}`}
-                            className="grid cursor-pointer h-10 w-10 place-items-center rounded-md border border-input text-muted-foreground transition hover:border-destructive hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
+                          </div>
+                          <div>
+                            <label className={labelCls} htmlFor={`garment-color-${idx}`}>
+                              Color / pattern
+                            </label>
+                            <select
+                              id={`garment-color-${idx}`}
+                              value={r.color}
+                              onChange={(e) => updateRow(r.id, { color: e.target.value })}
+                              className={inputCls}
+                            >
+                              <option value="">Select (optional)</option>
+                              {FABRIC_COLORS.map((color) => (
+                                <option key={color} value={color}>
+                                  {color}
+                                </option>
+                              ))}
+                              <option value="Other">Other (specify)</option>
+                            </select>
+                            {r.color === "Other" && (
+                              <div className="mt-2">
+                                <label className={labelCls} htmlFor={`garment-color-other-${idx}`}>
+                                  Specify color or pattern
+                                  <RequiredIndicator />
+                                </label>
+                                <input
+                                  id={`garment-color-other-${idx}`}
+                                  required
+                                  maxLength={80}
+                                  value={r.otherColor}
+                                  onChange={(e) => updateRow(r.id, { otherColor: e.target.value })}
+                                  placeholder="Enter color or pattern"
+                                  className={inputCls}
+                                />
+                              </div>
+                            )}
+                          </div>
+                          <div>
+                            <label className={labelCls} htmlFor={`garment-notes-${idx}`}>
+                              Size / notes
+                            </label>
+                            <input
+                              id={`garment-notes-${idx}`}
+                              value={r.notes}
+                              onChange={(e) => updateRow(r.id, { notes: e.target.value })}
+                              placeholder="e.g. mixed sizes 4-14"
+                              className={inputCls}
+                            />
+                          </div>
+                          <div className="flex items-end justify-end">
+                            <button
+                              type="button"
+                              onClick={() => removeRow(r.id)}
+                              disabled={rows.length === 1}
+                              aria-label={`Remove garment ${idx + 1}`}
+                              className="grid cursor-pointer h-10 w-10 place-items-center rounded-md border border-input text-muted-foreground transition hover:border-destructive hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Fabric color influences pricing as material costs differ.
+                  </p>
                   <button
                     type="button"
                     onClick={addRow}
@@ -631,23 +743,30 @@ function QuoteForm() {
               <div className="mt-8 border-t border-dashed pt-6">
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <button
+                    type="reset"
+                    onClick={handleReset}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-[var(--color-maroon)] px-5 py-3 text-sm font-semibold text-[var(--color-maroon)] transition-all hover:bg-[var(--color-maroon)] hover:text-white active:scale-95 sm:flex-none"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openPreview}
+                    className="hidden cursor-pointer items-center justify-center gap-2 rounded-md border border-[var(--color-maroon)] px-5 py-3 text-sm font-semibold text-[var(--color-maroon)] transition-all hover:bg-[var(--color-maroon)] hover:text-white active:scale-95 md:inline-flex"
+                  >
+                    <Eye className="h-4 w-4" />
+                    Preview Quote
+                  </button>
+                  <button
                     type="submit"
-                    className="group cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg hover:brightness-110 active:scale-95"
+                    className="group cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[var(--color-maroon)] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[var(--primary)] hover:shadow-lg active:scale-95"
                     style={{
-                      background: "var(--color-maroon)",
                       boxShadow: "0 10px 25px -10px oklch(0.293 0.137 19.5 / 0.55)",
                     }}
                   >
                     Submit Quote
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
-                  <button
-                    type="reset"
-                    onClick={handleReset}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-input bg-background px-5 py-3 text-sm font-semibold text-foreground shadow-sm transition-all hover:bg-accent hover:text-accent-foreground active:scale-95 sm:flex-none"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                    Reset
                   </button>
                 </div>
                 <p className="mt-4 text-center text-xs text-muted-foreground sm:text-left">
@@ -664,6 +783,12 @@ function QuoteForm() {
               setEmailStatus("idle");
               setEmailMessage("");
             }}
+          />
+          <QuotePreviewDialog
+            open={previewOpen}
+            onOpenChange={setPreviewOpen}
+            data={previewData}
+            onSubmit={() => formRef.current?.requestSubmit()}
           />
         </div>
 
@@ -787,6 +912,142 @@ function QuoteForm() {
   );
 }
 
+function QuotePreviewDialog({
+  open,
+  onOpenChange,
+  data,
+  onSubmit,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  data: QuoteEmailData | null;
+  onSubmit: () => void;
+}) {
+  if (!data) return null;
+
+  const previewValue = (value?: string) => value?.trim() || "Not provided";
+
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border bg-background p-6 shadow-xl">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <Dialog.Title className="text-xl font-bold">Quote request preview</Dialog.Title>
+              <Dialog.Description className="mt-1 text-sm text-muted-foreground">
+                Review the information you’re about to send. This is not a priced quotation.
+              </Dialog.Description>
+            </div>
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                aria-label="Close preview"
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-md border border-input hover:bg-accent"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </Dialog.Close>
+          </div>
+
+          <p className="mt-4 font-mono text-xs text-muted-foreground">
+            Reference: {previewValue(data.reference)}
+          </p>
+
+          <section className="mt-6">
+            <h3 className="mb-3 text-sm font-bold">Organisation and contact</h3>
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <PreviewField label="Organisation" value={data.orgName} />
+              <PreviewField label="Organisation type" value={data.orgType} />
+              <PreviewField label="Contact person" value={data.contact} />
+              <PreviewField label="Phone" value={data.phone} />
+              <PreviewField label="Email" value={data.email} />
+              <PreviewField label="Town / delivery location" value={data.town} />
+              <PreviewField label="P.O. Box" value={data.pobox} />
+              <PreviewField label="Needed by" value={data.neededBy} />
+            </dl>
+          </section>
+
+          <section className="mt-6">
+            <h3 className="mb-3 text-sm font-bold">Garments</h3>
+            <div className="overflow-x-auto rounded-md border">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <thead className="bg-muted text-xs uppercase">
+                  <tr>
+                    <th className="px-3 py-2">Garment</th>
+                    <th className="px-3 py-2">Quantity</th>
+                    <th className="px-3 py-2">Color / pattern</th>
+                    <th className="px-3 py-2">Size / notes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {data.garments.map((garment, index) => (
+                    <tr key={`${garment.type}-${index}`}>
+                      <td className="px-3 py-2">
+                        {previewValue(garment.type)}
+                        {garment.description && (
+                          <span className="block text-xs text-muted-foreground">
+                            {garment.description}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2">
+                        {garment.quantity > 0 ? garment.quantity : "Not provided"}
+                      </td>
+                      <td className="px-3 py-2">{previewValue(garment.color)}</td>
+                      <td className="px-3 py-2">{previewValue(garment.notes)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <PreviewField
+              label="Branding"
+              value={data.branding.length ? data.branding.join(", ") : undefined}
+            />
+            <PreviewField label="Branding details" value={data.brandingDetails} />
+            <div className="sm:col-span-2">
+              <PreviewField label="Remarks" value={data.remarks} />
+            </div>
+          </section>
+
+          <div className="mt-8 flex flex-col justify-end gap-3 sm:flex-row">
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                className="w-full cursor-pointer rounded-md border border-maroon px-5 py-2.5 text-sm font-semibold text-maroon transition hover:bg-maroon hover:text-white sm:w-auto"
+              >
+                Continue editing
+              </button>
+            </Dialog.Close>
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="w-full cursor-pointer rounded-md bg-maroon px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary sm:w-auto"
+              >
+                Submit Quote
+              </button>
+            </Dialog.Close>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+function PreviewField({ label, value }: { label: string; value?: string }) {
+  return (
+    <div>
+      <dt className="text-xs font-semibold uppercase text-muted-foreground">{label}</dt>
+      <dd className="mt-1 whitespace-pre-wrap text-sm">{value?.trim() || "Not provided"}</dd>
+    </div>
+  );
+}
+
 /* ------- helpers ------- */
 const inputCls =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-maroon)] focus-visible:border-[var(--color-maroon)] hover:border-foreground/30 disabled:cursor-not-allowed disabled:opacity-50";
@@ -797,11 +1058,13 @@ function Fieldset({
   title,
   children,
   last,
+  required,
 }: {
   num: string;
   title: string;
   children: React.ReactNode;
   last?: boolean;
+  required?: boolean;
 }) {
   return (
     <fieldset className={last ? "" : "mb-8 border-b pb-8"}>
@@ -814,6 +1077,7 @@ function Fieldset({
         </span>
         <span className="text-lg font-bold" style={{ fontFamily: "var(--font-display)" }}>
           {title}
+          {required && <RequiredIndicator size="large" />}
         </span>
       </legend>
       {children}
@@ -836,15 +1100,25 @@ function Field({
     <div className={className}>
       <label className="block">
         <span className={labelCls}>
-          {label}{" "}
-          {required && (
-            <span style={{ color: "var(--accent-red)" }} aria-hidden>
-              *
-            </span>
-          )}
+          {label} {required && <RequiredIndicator />}
         </span>
         {children}
       </label>
     </div>
+  );
+}
+
+function RequiredIndicator({ size = "small" }: { size?: "small" | "large" }) {
+  const iconSize = size === "large" ? "h-5 w-5" : "h-3 w-3";
+
+  return (
+    <span
+      role="img"
+      aria-label="Required field"
+      title="Required field"
+      className="ml-1 inline-flex align-middle text-black"
+    >
+      <CircleHelp aria-hidden="true" className={iconSize} />
+    </span>
   );
 }
