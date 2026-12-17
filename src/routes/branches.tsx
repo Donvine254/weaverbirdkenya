@@ -34,7 +34,7 @@ export const Route = createFileRoute("/branches")({
       {
         name: "keywords",
         content:
-          "uniform shops Kenya, Weaverbird branches, uniform store near me, school uniform shop Nairobi, uniform shop Thika, buy uniforms Kenya, uniform outlet locations, garment store locator Kenya",
+          "Weaverbird Nairobi, Weaverbird Nairobi uniforms, uniforms in Nairobi, uniform shops Nairobi, Weaverbird Chuka, Weaverbird Thika, Weaverbird Ruiru, Weaverbird Runda, Weaverbird TRM, Weaverbird Kisumu, Weaverbird Nakuru, Weaverbird Nanyuki, Weaverbird Naivasha, Weaverbird Meru, Weaverbird Kerugoya, Weaverbird Murang'a, uniform shops Kenya, Weaverbird branches, uniform store near me, school uniform shop Nairobi, uniform shop Thika, uniforms in Nairobi Kenya, buy uniforms Kenya, uniform outlet locations, garment store locator Kenya",
       },
       { property: "og:title", content: "Weaverbird Branches — Store Locator" },
       {

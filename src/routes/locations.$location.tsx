@@ -21,12 +21,18 @@ export const Route = createFileRoute("/locations/$location")({
 
     const { location } = loaderData;
     return seoMeta({
-      title: `Uniforms in ${location.name}`,
+      title: `Weaverbird Uniforms in ${location.name}`,
       description: `Shop medical scrubs, school uniforms, corporate wear, and workwear in ${location.name}, Kenya. Weaverbird delivers to ${location.name} and nearby areas.`,
       path: `/locations/${location.slug}`,
       image: location.imageUrl,
       keywords: [
+        `Weaverbird ${location.name}`,
+        `Weaverbird uniforms ${location.name}`,
         `uniforms in ${location.name}`,
+        `uniforms in ${location.name} Kenya`,
+        `school uniforms ${location.name}`,
+        `uniform shop ${location.name}`,
+        `buy uniforms ${location.name}`,
         ...location.tags.map((tag) => `${tag.toLowerCase()} uniforms in ${location.name}`),
         `uniform delivery ${location.name} Kenya`,
       ].join(", "),

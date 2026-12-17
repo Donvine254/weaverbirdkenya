@@ -7,15 +7,29 @@ import { PageHero } from "@/components/page-hero";
 import { seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/locations/")({
-  head: () =>
-    seoMeta({
+  head: () => {
+    const locationKeywords = locations.flatMap((location) => [
+      `Weaverbird ${location.name}`,
+      `Weaverbird uniforms ${location.name}`,
+      `uniforms in ${location.name}`,
+      `uniform shop ${location.name}`,
+    ]);
+
+    return seoMeta({
       title: "Uniforms Delivered Nationwide",
       description:
         "Find Weaverbird uniforms in Nairobi, Kiambu, Thika, Mombasa, Kisumu and cities across Kenya. We deliver medical scrubs, school uniforms, corporate wear and workwear nationwide.",
       path: "/locations",
-      keywords:
-        "uniforms Nairobi, uniforms Kiambu, uniforms Thika, uniforms Machakos, uniforms Nakuru, uniforms Nyeri, uniforms Mombasa, uniforms Kisumu, uniforms Eldoret, uniforms Nanyuki, uniforms Naivasha, uniforms Chuka, uniforms Kerugoya, uniforms Kitui, uniforms Malindi, uniforms Kitale, uniforms Embu, uniforms Meru, school uniforms Kenya, medical scrubs Kenya, corporate uniforms Kenya, workwear Kenya, uniform delivery Kenya",
-    }),
+      keywords: [
+        ...locationKeywords,
+        "school uniforms Kenya",
+        "medical scrubs Kenya",
+        "corporate uniforms Kenya",
+        "workwear Kenya",
+        "uniform delivery Kenya",
+      ].join(", "),
+    });
+  },
   component: LocationsPage,
 });
 

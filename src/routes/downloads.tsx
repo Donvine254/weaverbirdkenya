@@ -14,6 +14,8 @@ export const Route = createFileRoute("/downloads")({
       description:
         "Access Weaverbird product information, sizing resources, company documents, policies, and garment care guides.",
       path: "/downloads",
+      keywords:
+        "Weaverbird downloads, uniform size guide Kenya, garment care guide, Weaverbird catalog, uniform product information, company documents, uniform resources Kenya",
     }),
   component: DownloadsPage,
 });

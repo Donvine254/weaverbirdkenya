@@ -17,6 +17,11 @@ export function seoMeta({ title, description, path = "", image, keywords }: SeoM
     meta: [
       { title: fullTitle },
       {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { name: "googlebot", content: "index, follow" },
+      {
         name: "description",
         content: description,
       },

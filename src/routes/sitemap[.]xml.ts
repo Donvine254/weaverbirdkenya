@@ -29,6 +29,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog/uniform-care", changefreq: "yearly", priority: "0.6" },
           { path: "/blog", changefreq: "weekly", priority: "0.7" },
           { path: "/downloads", changefreq: "monthly", priority: "0.7" },
+          { path: "/faq", changefreq: "monthly", priority: "0.7" },
+          { path: "/size-guide", changefreq: "monthly", priority: "0.7" },
+          { path: "/policies", changefreq: "monthly", priority: "0.5" },
+          { path: "/policies/terms-of-use", changefreq: "yearly", priority: "0.3" },
+          { path: "/policies/privacy-policy", changefreq: "yearly", priority: "0.3" },
+          { path: "/policies/cookies-policy", changefreq: "yearly", priority: "0.3" },
+          { path: "/policies/environmental-policy", changefreq: "yearly", priority: "0.3" },
           ...AllProductCategories.categories.map((c) => ({
             path: `/products/${c.id}`,
             changefreq: "monthly" as const,
