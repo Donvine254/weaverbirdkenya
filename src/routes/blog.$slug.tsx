@@ -7,14 +7,9 @@ import { PageCta } from "@/components/page-cta";
 import { BlogCard, BlogMeta, CategoryTag } from "@/components/blog-card";
 import ImageGallery from "@/components/image-gallery";
 import { ARTICLE_POSTS, BLOG_POSTS, type BlogPost } from "@/data/blog";
+import { socialShareImage } from "@/lib/seo";
 
 const SITE = "https://weaverbirdkenya.com";
-
-function shareImage(src: string) {
-  return src.includes("/upload/w_")
-    ? src
-    : src.replace("/upload/", "/upload/w_1200,h_630,c_fill,q_auto,f_jpg/");
-}
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -27,7 +22,7 @@ export const Route = createFileRoute("/blog/$slug")({
       return { meta: [{ title: "Article not found" }, { name: "robots", content: "noindex" }] };
     const p = loaderData.post;
     const url = `${SITE}/blog/${params.slug}`;
-    const img = shareImage(p.image);
+    const img = socialShareImage(p.image);
     const title = `${p.title} — Weaverbird`;
     return {
       meta: [

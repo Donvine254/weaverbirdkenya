@@ -44,7 +44,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 
       <div className="hidden flex-col leading-tight sm:flex">
         <span className="text-lg font-bold tracking-wide text-white">WEAVER BIRD</span>
-        <span className="text-xs font-medium text-white/70">Garments Manufacturers Ltd</span>
+        <span className="text-xs font-medium text-white/70">Garment Manufacturers Ltd</span>
       </div>
     </div>
   );

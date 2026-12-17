@@ -3,11 +3,20 @@ import { ArrowRight, Droplets, ReceiptText, Shirt } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
+import { BLOG_POSTS } from "@/data/blog";
+import { socialShareImage } from "@/lib/seo";
 
 const TITLE = "Uniform Care: How to Remove Common Stains";
 const DESCRIPTION =
   "A practical guide to removing oil, grease, ink, blood, grass and sweat stains from school, corporate and workwear uniforms, plus washing tips that keep colours strong.";
 const URL = "https://weaverbirdkenya.com/blog/uniform-care";
+const ARTICLE = BLOG_POSTS.find((post) => post.slug === "uniform-care");
+
+if (!ARTICLE) {
+  throw new Error("Missing blog article data for uniform-care");
+}
+
+const SHARE_IMAGE = socialShareImage(ARTICLE.image);
 
 export const Route = createFileRoute("/blog/uniform-care")({
   head: () => ({
@@ -18,22 +27,16 @@ export const Route = createFileRoute("/blog/uniform-care")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: URL },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: ARTICLE.date },
+      { property: "article:section", content: ARTICLE.category },
       {
         name: "keywords",
         content:
           "uniform care, remove uniform stains, school uniform washing tips, garment care Kenya, uniform maintenance, stain removal guide, how to wash uniforms",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        property: "og:image",
-        content:
-          "https://res.cloudinary.com/dipkbpinx/image/upload/w_1200,h_630,c_fill,q_auto,f_jpg/v1788943972/weaverbird/mnpf4rlrru8sz3vzy6xl.jpg",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://res.cloudinary.com/dipkbpinx/image/upload/w_1200,h_630,c_fill,q_auto,f_jpg/v1788943972/weaverbird/mnpf4rlrru8sz3vzy6xl.jpg",
-      },
+      { property: "og:image", content: SHARE_IMAGE },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [
@@ -44,6 +47,9 @@ export const Route = createFileRoute("/blog/uniform-care")({
           "@type": "Article",
           headline: TITLE,
           description: DESCRIPTION,
+          image: SHARE_IMAGE,
+          datePublished: ARTICLE.date,
+          articleSection: ARTICLE.category,
           mainEntityOfPage: URL,
           author: {
             "@type": "Organization",

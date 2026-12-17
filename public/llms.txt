@@ -10,7 +10,7 @@ Customers can explore products, request bulk quotations online, visit company br
 
 ## Company Information
 
-- **Business name:** Weaverbird Garments Manufacturers Ltd
+- **Business name:** Weaverbird Garment Manufacturers Ltd
 - **Industry:** Textile, garment manufacturing and apparel
 - **Country:** Kenya
 - **Established:** 1996

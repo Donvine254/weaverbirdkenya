@@ -1,6 +1,12 @@
 const SITE_NAME = "Weaver Bird Kenya";
 const SITE_URL = "https://weaverbirdkenya.com";
 
+export function socialShareImage(image: string) {
+  return image.includes("/upload/w_")
+    ? image
+    : image.replace("/upload/", "/upload/w_1200,h_630,c_fill,q_auto,f_jpg/");
+}
+
 interface SeoMetaOptions {
   title: string;
   description: string;
