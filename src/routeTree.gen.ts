@@ -25,6 +25,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ShopDothtmlRouteImport } from './routes/shop[.]html'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SizeGuideRouteImport } from './routes/size-guide'
 import { Route as TrainingDothtmlRouteImport } from './routes/training[.]html'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -118,6 +119,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SizeGuideRoute = SizeGuideRouteImport.update({
+  id: '/size-guide',
+  path: '/size-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingDothtmlRoute = TrainingDothtmlRouteImport.update({
   id: '/training.html',
   path: '/training.html',
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/size-guide': typeof SizeGuideRoute
   '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/size-guide': typeof SizeGuideRoute
   '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
@@ -258,6 +266,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/shop.html': typeof ShopDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/size-guide': typeof SizeGuideRoute
   '/training.html': typeof TrainingDothtmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/uniform-care': typeof BlogUniformCareRoute
@@ -290,6 +299,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/shop.html'
     | '/sitemap.xml'
+    | '/size-guide'
     | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/shop.html'
     | '/sitemap.xml'
+    | '/size-guide'
     | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
@@ -350,6 +361,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/shop.html'
     | '/sitemap.xml'
+    | '/size-guide'
     | '/training.html'
     | '/blog/$slug'
     | '/blog/uniform-care'
@@ -381,6 +393,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   ShopDothtmlRoute: typeof ShopDothtmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SizeGuideRoute: typeof SizeGuideRoute
   TrainingDothtmlRoute: typeof TrainingDothtmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogUniformCareRoute: typeof BlogUniformCareRoute
@@ -509,6 +522,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/size-guide': {
+      id: '/size-guide'
+      path: '/size-guide'
+      fullPath: '/size-guide'
+      preLoaderRoute: typeof SizeGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/training.html': {
       id: '/training.html'
       path: '/training.html'
@@ -613,6 +633,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   ShopDothtmlRoute: ShopDothtmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SizeGuideRoute: SizeGuideRoute,
   TrainingDothtmlRoute: TrainingDothtmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogUniformCareRoute: BlogUniformCareRoute,

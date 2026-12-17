@@ -270,8 +270,8 @@ export const RESOURCES: Resource[] = [
       },
     ],
     related: {
-      label: "Need sizing assistance?",
-      href: "/contact",
+      label: "View interactive size guide",
+      href: "/size-guide",
     },
   },
   {

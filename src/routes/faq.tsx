@@ -109,7 +109,7 @@ const faqGroups = [
       {
         question: "Where can I find your size guide?",
         answer:
-          "Our size guide is available through the Downloads section of our website. If you require additional sizing assistance, please contact our team.",
+          "Our complete garment size guide is available on the Size Guide page. It includes measurement charts for sweaters, polo shirts, T-shirts, shirts, trousers, shorts, skirts, tracksuits and fleece jackets. If you require additional sizing assistance, please contact our team.",
       },
       {
         question: "Can I request a sample before a bulk order?",
