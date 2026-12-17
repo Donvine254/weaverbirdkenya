@@ -2679,6 +2679,93 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
   {
+    slug: "how-to-measure-your-child-for-a-school-uniform",
+    title: "How to Measure Your Child for a School Uniform",
+    excerpt:
+      "A practical guide to taking accurate height, chest, waist, hip and trouser measurements so parents can select the right school uniform size with confidence.",
+    category: "School Uniforms",
+    date: "2026-12-17",
+    readMinutes: 6,
+    featured: true,
+    image: "https://res.cloudinary.com/dipkbpinx/image/upload/v1797504966/pj13thgfcdzjmduntobn.jpg",
+    imageAlt: "Parent measuring a child for a school uniform",
+    sections: [
+      {
+        heading: "Why measuring is better than guessing by age",
+        paragraphs: [
+          "Age ranges on garments are only approximate. Children of the same age can have noticeably different heights and body measurements, so measuring is the most reliable way to choose a school uniform size.",
+          "Use the measurements in a supplier's size chart rather than assuming that a familiar label such as small, medium or large will fit in the same way. A few minutes spent measuring before purchasing can reduce exchanges and ensure that each garment is comfortable enough for a full school day.",
+        ],
+      },
+      {
+        heading: "Prepare for the measuring session",
+        paragraphs: [
+          "Ask your child to remove their shoes and wear light clothing, such as a T-shirt and shorts. Measuring over a sweater or thick trousers can add unnecessary centimetres and lead to an oversized uniform.",
+          "Have a soft sewing or fabric tape, a pen and paper or a phone for recording the numbers. Encourage your child to stand naturally and stay relaxed rather than pulling in their stomach or changing their posture.",
+        ],
+        bullets: [
+          "Use a soft tape measure, not a rigid metal tape",
+          "Measure over light clothing only",
+          "Keep the tape level and snug, but never tight",
+          "Record each measurement clearly before moving to the next garment",
+        ],
+      },
+      {
+        heading: "The measurements that matter",
+        paragraphs: [
+          "Different school uniform items use different measurements. Taking all of the basic measurements gives you a useful reference for shirts, trousers, skirts, tunics, sweaters and blazers.",
+        ],
+        bullets: [
+          "Height: stand with heels together against a wall, mark the top of the head and measure from the floor",
+          "Chest: measure around the fullest part of the chest, keeping the tape level under both arms",
+          "Waist: measure around the natural waist, usually just above the belly button",
+          "Hips: measure around the widest part of the hips and seat for skirts, tunics and some trousers",
+          "Inside leg: measure from the top of the inner thigh to the ankle bone, or use the inside seam of a well-fitting pair of trousers",
+          "Sleeve: measure from the shoulder point down a slightly bent arm to the wrist bone",
+          "Neck: measure around the base of the neck for a shirt that will be worn with a tie",
+        ],
+      },
+      {
+        heading: "How to read a school uniform size chart",
+        paragraphs: [
+          "Start with the chest measurement for shirts, blouses, sweaters and blazers. Use the waist measurement for trousers, shorts and skirts. If your child's measurements place them between two sizes, compare the garment's cut and the school's requirements before choosing.",
+          "For a closer fit, the current size may be appropriate. When the same garment must fit over another layer or last throughout a growth period, a larger size may provide more room. Our garment measurement charts cover sweaters, polo shirts, T-shirts, shirts, trousers, shorts, skirts, tracksuits and fleece jackets.",
+        ],
+      },
+      {
+        heading: "Allowing the right amount of room",
+        paragraphs: [
+          "Children grow, but buying every garment several sizes too large can make the uniform uncomfortable and untidy for much of the year. Choose the size for the garment's intended use and leave sensible room for growth.",
+        ],
+        bullets: [
+          "Sweaters and blazers: allow enough room to wear a shirt underneath without restricting movement",
+          "Shirts and blouses: choose a comfortable chest and shoulder fit, and check that the collar is not too tight",
+          "Trousers and skirts: check the waist fit, while allowing a little extra length in the hem if it can be let down later",
+          "Shoes: leave a small amount of growing room, but avoid footwear that slips or is difficult to walk in",
+        ],
+      },
+      {
+        heading: "Common measurement mistakes to avoid",
+        paragraphs: [
+          "A tight tape can reduce the usable dimensions, while a loose or angled tape can make the measurements appear larger than they are. Keep the tape parallel to the floor and flat against the body.",
+          "Do not rely on last year's measurements, measure over a school bag strap or sweater, or buy a much larger size simply to make the uniform last longer. Recheck important measurements before a major purchase or at the start of each school year.",
+        ],
+      },
+      {
+        heading: "Confirm the size before a bulk order",
+        paragraphs: [
+          "For a family, school or institution placing a bulk uniform order, a current size list reduces confusion and incorrect deliveries. Where standard measurements are not suitable, consider fitting samples or confirming special sizes before production begins.",
+          "Weaverbird can help schools and parents select garments using approved specifications and size references. When in doubt, check the interactive chart or speak to our team before confirming customised garments with embroidery or other branding.",
+        ],
+      },
+    ],
+    links: [
+      { label: "View our garment size guide", href: "/size-guide" },
+      { label: "Browse school uniforms", href: "/products/school-uniforms" },
+      QUOTE,
+    ],
+  },
+  {
     slug: "uniform-care",
     externalPath: "/blog/uniform-care",
     title: "Uniform Care: How to Remove Common Stains",
