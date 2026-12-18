@@ -15,6 +15,7 @@ import {
   Sparkles,
   ArrowDownToLine,
 } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/page-hero";
@@ -398,12 +399,43 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
         }}
       >
         {item.image && (
-          <img
-            src={item.image}
-            alt={`${item.name} sample`}
-            loading="lazy"
-            className="h-full w-full object-cover object-center"
-          />
+          <Dialog>
+            <DialogTrigger
+              type="button"
+              aria-label={`View larger image of ${item.name}`}
+              className="absolute inset-0 h-full w-full cursor-pointer p-0"
+            >
+              <img
+                src={item.image}
+                alt={`${item.name} sample`}
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+            </DialogTrigger>
+            <DialogContent
+              closeButtonTitle="Close image preview"
+              closeButtonClassName="inline-flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-maroon opacity-100 hover:bg-maroon hover:text-white sm:size-9 [&>svg]:size-4 sm:[&>svg]:size-5"
+              className="w-[calc(100%-2rem)] max-w-6xl gap-0 border-0 bg-white p-3 shadow-2xl sm:p-4"
+            >
+              <DialogTitle className="sr-only">{item.name} sample image</DialogTitle>
+              {imageDownloadUrl && (
+                <a
+                  href={imageDownloadUrl}
+                  download
+                  aria-label={`Download ${item.name} sample image`}
+                  title="Download sample image"
+                  className="absolute left-4 top-4 inline-flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-maroon transition-colors hover:bg-maroon hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon sm:size-9"
+                >
+                  <ArrowDownToLine className="size-4 sm:size-5" aria-hidden="true" />
+                </a>
+              )}
+              <img
+                src={item.image}
+                alt={`${item.name} sample`}
+                className="aspect-video w-full object-contain"
+              />
+            </DialogContent>
+          </Dialog>
         )}
         {!item.image && (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -413,17 +445,6 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
         <span className="absolute bottom-3 left-3 rounded-full bg-black/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/90 backdrop-blur-sm">
           Sample
         </span>
-        {imageDownloadUrl && (
-          <a
-            href={imageDownloadUrl}
-            download
-            aria-label={`Download ${item.name} sample image`}
-            title="Download sample image"
-            className="absolute bottom-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
-          </a>
-        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-bold" style={{ color: "var(--primary-darker)" }}>
