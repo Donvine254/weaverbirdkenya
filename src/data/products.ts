@@ -478,7 +478,7 @@ export const AllProductCategories = {
           name: "Security Jackets",
           text: "Heavy-duty uniform jackets built to withstand long outdoor shifts.",
           image:
-            "https://res.cloudinary.com/dipkbpinx/image/upload/v1788707527/weaverbird/products/owmnwzo5ahmddl6pvjme.jpg",
+            "https://res.cloudinary.com/dipkbpinx/image/upload/v1797575540/weaverbird/products/v6fuao9ab1ixecmpijyb.jpg",
         },
         {
           name: "Security Sweaters",
@@ -502,7 +502,7 @@ export const AllProductCategories = {
           name: "Security Hats",
           text: "Formal uniform caps and headwear engineered for a commanding appearance.",
           image:
-            "https://res.cloudinary.com/dipkbpinx/image/upload/v1788708574/weaverbird/products/ssllnjrh5ythp0sfq0oz.jpg",
+            "https://res.cloudinary.com/dipkbpinx/image/upload/v1797575782/weaverbird/products/khmivzbpnimst29jyzyh.jpg",
         },
         {
           name: "Security Ties",
