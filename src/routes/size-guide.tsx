@@ -471,19 +471,19 @@ function SizeGuidePage() {
                   unless otherwise stated.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                 <a
                   href="/resources/size-guide.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-maroon-dark"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-maroon-dark sm:w-auto"
                 >
                   <ExternalLink className="h-4 w-4" /> View PDF
                 </a>
                 <a
                   href="/resources/size-guide.pdf"
                   download="Weaverbird-Garment-Size-Guide.pdf"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-secondary"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-secondary sm:w-auto"
                 >
                   <ArrowDownToLine className="h-4 w-4" /> Download
                 </a>

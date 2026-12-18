@@ -361,7 +361,7 @@ function CategoryPage() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 to="/quote"
-                className="group inline-flex items-center gap-2 rounded-md px-7 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-95"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-md px-7 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg active:scale-95 sm:w-auto"
                 style={{ background: "var(--primary-deep)" }}
               >
                 Request a Quote
@@ -369,7 +369,7 @@ function CategoryPage() {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-white px-7 py-3 text-sm font-semibold text-primary-deep shadow-md transition-all hover:shadow-lg active:scale-95"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-white px-7 py-3 text-sm font-semibold text-primary-deep shadow-md transition-all hover:shadow-lg active:scale-95 sm:w-auto"
               >
                 <Headset className="h-4 w-4" />
                 Contact Our Team
@@ -415,7 +415,7 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
             <DialogContent
               closeButtonTitle="Close image preview"
               closeButtonClassName="inline-flex size-6 cursor-pointer items-center justify-center rounded-full bg-white text-maroon opacity-100 hover:bg-maroon hover:text-white sm:size-9 [&>svg]:size-4 sm:[&>svg]:size-5"
-              className="w-[calc(100%-2rem)] max-w-6xl gap-0 border-0 bg-white p-3 shadow-2xl sm:p-4"
+              className="w-[calc(100%-2rem)] max-w-6xl gap-0 border-0 bg-white p-3 shadow-2xl sm:p-4 max-sm:flex max-sm:h-[80dvh] max-sm:w-[calc(100%-1rem)] max-sm:flex-col max-sm:overflow-hidden"
             >
               <DialogTitle className="sr-only">{item.name} sample image</DialogTitle>
               {imageDownloadUrl && (
@@ -432,8 +432,36 @@ function ProductCard({ item, categoryId }: { item: ProductItem; categoryId: stri
               <img
                 src={item.image}
                 alt={`${item.name} sample`}
-                className="aspect-video w-full object-contain"
+                className="aspect-video w-full object-contain max-sm:aspect-auto max-sm:min-h-0 max-sm:flex-1"
               />
+              <div className="hidden max-sm:mt-3 max-sm:flex max-sm:flex-col max-sm:gap-2 max-sm:border-t max-sm:border-border max-sm:pt-3">
+                <h3 className="text-sm font-bold text-foreground">{item.name}</h3>
+                {colors.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-muted-foreground">Colors</span>
+                    <div className="flex items-center -space-x-1.5">
+                      {visibleColors.map((color) => (
+                        <span
+                          key={`${color.name}-${color.hex}`}
+                          role="img"
+                          aria-label={color.name}
+                          title={color.name}
+                          className="relative size-5 shrink-0 rounded-full border-2 border-white shadow-sm"
+                          style={{ backgroundColor: color.hex }}
+                        />
+                      ))}
+                    </div>
+                    {remainingColors > 0 && (
+                      <span className="text-xs font-medium text-muted-foreground">
+                        +{remainingColors} more
+                      </span>
+                    )}
+                    <span className="sr-only">
+                      Available colors: {colors.map((color) => color.name).join(", ")}
+                    </span>
+                  </div>
+                )}
+              </div>
             </DialogContent>
           </Dialog>
         )}
