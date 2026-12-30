@@ -116,18 +116,18 @@ The site uses a custom Tailwind v4 theme defined in `src/styles.css`.
 
 ### Requirements
 
-- [Bun](https://bun.sh/) (recommended) or Node.js 20+
+- Node.js 20+ and npm
 
 ### Install dependencies
 
 ```bash
-bun install
+npm ci
 ```
 
 ### Run the dev server
 
 ```bash
-bun dev
+npm run dev
 ```
 
 The dev server starts at `http://localhost:8080`.
@@ -135,14 +135,14 @@ The dev server starts at `http://localhost:8080`.
 ### Build for production
 
 ```bash
-bun run build
+npm run build
 ```
 
 ### Lint & format
 
 ```bash
-bun run lint
-bun run format
+npm run lint
+npm run format
 ```
 
 ---
