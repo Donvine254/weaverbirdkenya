@@ -1,13 +1,11 @@
-FROM oven/bun:1 AS builder
+FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 
-COPY package.json bun.lock* package-lock.json* ./
-RUN if [ -f bun.lock ]; then bun install --frozen-lockfile; \
-    elif [ -f package-lock.json ]; then npm ci; \
-    else bun install; fi
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY . .
-RUN bun run build
+RUN npm run build
 
 FROM oven/bun:1 AS runner
 WORKDIR /app
