@@ -74,7 +74,7 @@ function LocationCard({ location }: { location: LocationCard }) {
   );
 }
 
-export default function LocationsPage() {
+function LocationsPage() {
   return (
     <div className="min-h-dvh bg-background font-sans" style={{ fontFamily: "var(--font-sans)" }}>
       <Header current="Locations" />

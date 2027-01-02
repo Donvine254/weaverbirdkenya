@@ -459,17 +459,38 @@ function QuoteForm() {
                   <Field label="Contact person" required>
                     <input name="contact" required className={inputCls} />
                   </Field>
-                  <Field label="Phone number" required>
+                  <div>
+                    <label className="block" htmlFor="phone">
+                      <span className={labelCls}>
+                        Phone number <RequiredIndicator />
+                      </span>
+                    </label>
                     <input
+                      id="phone"
                       name="phone"
                       type="tel"
                       required
                       minLength={10}
                       maxLength={10}
+                      pattern="0[0-9]{9}"
+                      inputMode="numeric"
                       placeholder="07XX XXX XXX"
+                      title="Enter 10 digits starting with 0. Do not include the +254 prefix."
+                      onChange={(event) => {
+                        const input = event.currentTarget;
+                        input.setCustomValidity(
+                          input.value && !/^0\d{9}$/.test(input.value)
+                            ? "Enter 10 digits starting with 0. Do not include the +254 prefix."
+                            : "",
+                        );
+                        input.checkValidity();
+                      }}
                       className={inputCls}
                     />
-                  </Field>
+                    <p className="mt-1.5 text-xs text-muted-foreground">
+                      Enter 10 digits starting with 0; do not include +254.
+                    </p>
+                  </div>
                   <Field label="Email address" required>
                     <input
                       name="email"

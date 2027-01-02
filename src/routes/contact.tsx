@@ -278,9 +278,8 @@ function FactorySection() {
               <li className="flex gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-maroon" />
                 <div className="flex flex-col">
-                  <span>Mon – Fri: 8:00 am – 5:00 pm</span>
-                  <span>Sat: 8:00 am – 4:00 pm</span>
-                  <span>Sun: Closed</span>
+                  <span>Mon – Sun: 8:00 am – 8:00 pm</span>
+                  <span className="text-xs text-muted-foreground">Our Retail Outlets are open every day</span>
                 </div>
               </li>
               <li className="flex gap-3">

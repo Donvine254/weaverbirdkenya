@@ -44,6 +44,11 @@ export const sendQuoteRequest = createServerFn({
       throw new Error("Please provide a valid email address.");
     }
 
+    const phone = data.phone.trim();
+    if (!/^0\d{9}$/.test(phone)) {
+      throw new Error("Please provide a 10-digit phone number starting with 0, without the +254 prefix.");
+    }
+
     if (!Array.isArray(data.garments) || data.garments.length === 0) {
       throw new Error("Please add at least one garment.");
     }
@@ -64,7 +69,7 @@ export const sendQuoteRequest = createServerFn({
       throw new Error("Invalid branding information.");
     }
 
-    return { ...data, email };
+    return { ...data, email, phone };
   })
   .handler(async ({ data }) => {
     try {

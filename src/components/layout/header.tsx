@@ -126,11 +126,11 @@ export function Header({ current = "Home" }: { current?: string }) {
       style={{ background: "var(--primary-darker)" }}
     >
       <aside
-        aria-label="Back to school offers"
+        aria-label="Business hours"
         className="h-fit w-full px-4 py-2 text-center text-sm font-medium text-white"
         style={{ background: "var(--accent-red)" }}
       >
-        Back to School Offers — Get your school uniforms and supplies ready for the new school year!
+       We are open for business! 8AM-8PM Mon-Sun. Find a branch near you or contact us for more information.
       </aside>
       <a
         href="#main-content"

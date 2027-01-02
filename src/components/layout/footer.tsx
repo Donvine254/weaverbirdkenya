@@ -176,9 +176,9 @@ export function Footer() {
             <FooterColHeader icon={Clock} title="OPENING TIME" />
             <ul className="space-y-4">
               {[
-                { d: "Mon - Friday", h: "08.00 am to 05.00 pm" },
-                { d: "Saturday", h: "08.00 am to 04.00 pm" },
-                { d: "Sunday", h: "Closed" },
+                { d: "Mon - Friday", h: "08.00 AM to 08.00 PM" },
+                { d: "Saturday", h: "08.00 AM to 08.00 PM" },
+                { d: "Sunday", h: "08.00 AM to 08.00 PM" },
               ].map((row) => (
                 <li
                   key={row.d}

@@ -5,6 +5,18 @@ import { defineConfig } from "vite";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
+  optimizeDeps: {
+    rolldownOptions: {
+      define: {
+        "process.env.TSS_SERVER_FN_BASE": JSON.stringify("/_serverFn/"),
+      },
+    },
+  },
+  server: {
+    watch: {
+      ignored: ["**/.output/**"],
+    },
+  },
   resolve: {
     tsconfigPaths: true,
   },
